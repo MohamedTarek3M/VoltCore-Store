@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="design-1">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoltCore | فولت كور — Next-Gen PC &amp; Hardware Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <a href="#storefrontView" class="skip-link">Skip to main content</a>
+
+  <!-- Live UX Experiment & CSE219 Lab Bar -->
+  <div class="ux-lab-bar" role="region" aria-label="CSE219 UX Experiment Controls">
+    <div class="container ux-lab-inner">
+      <div class="ux-lab-group">
+        <span class="lab-badge">CSE219 Lab</span>
+        <div class="ux-lab-btns">
+          <button type="button" class="lab-btn active" data-set-theme="design-1">1: Clean Light</button>
+          <button type="button" class="lab-btn" data-set-theme="design-2">2: Soft Dark</button>
+          <button type="button" class="lab-btn" data-set-theme="design-3">3: Small Targets (Flaw A)</button>
+          <button type="button" class="lab-btn" data-set-theme="design-4">4: Multi-Color (Flaw B)</button>
+        </div>
+      </div>
+
+      <div class="ux-lab-group">
+        <label class="lab-select-wrap">
+          <span>Checkout:</span>
+          <select id="checkoutVariantSelect" aria-label="Checkout Experiment Variant">
+            <option value="A">Design A: 3-Step (Control)</option>
+            <option value="B">Design B: One-Page (Experimental)</option>
+            <option value="C">Design C: Final Redesign</option>
+          </select>
+        </label>
+        <button type="button" id="startSessionBtn" class="lab-btn lab-btn-green">Start Session</button>
+        <div id="sessionTelemetry" class="telemetry-pills hidden" aria-live="polite">
+          <span class="tel-pill">ID: <strong id="telPid">P21</strong></span>
+          <span class="tel-pill">Time: <strong id="telTime">00:00</strong></span>
+          <span class="tel-pill">Clicks: <strong id="telClicks">0</strong></span>
+          <span class="tel-pill tel-warn">Err: <strong id="telErrors">0</strong></span>
+        </div>
+        <button type="button" id="openDashboardBtn" class="lab-btn">Results &amp; CSV</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar">
+    <span>Free Insured Shipping across Egypt over <strong>EGP 25,000</strong> &bull; 2-Yr Local Warranty &bull; Use code <strong>SAVE10</strong> for 10% off</span>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo" id="brandHomeBtn" aria-label="VoltCore Home">
+        <span class="brand-icon">&#9889;</span>
+        <span class="brand-text">VoltCore <span class="brand-ar">فولت كور</span></span>
+      </a>
+
+      <!-- Live Search Bar -->
+      <div class="search-wrapper" role="search">
+        <span class="search-icon" aria-hidden="true">&#128269;</span>
+        <input type="search" id="searchInput" class="search-input"
+          placeholder="Search laptops, RTX 5080, Ryzen, OLED monitors..." aria-label="Search products"
+          autocomplete="off" />
+        <button type="button" id="clearSearchBtn" class="search-clear-btn hidden"
+          aria-label="Clear search">&times;</button>
+      </div>
+
+      <!-- Header Actions -->
+      <nav class="header-actions" aria-label="Store navigation">
+        <button type="button" class="nav-link-btn" id="navSavedBtn" aria-label="Saved items">
+          &#9829; Saved (<span id="savedCount">0</span>)
+        </button>
+        <button type="button" class="nav-link-btn" id="navShopBtn">Catalog (44)</button>
+        <button type="button" class="cart-trigger-btn" id="openCartBtn" aria-label="Open shopping cart">
+          <span class="cart-icon" aria-hidden="true">&#128722;</span>
+          <span class="cart-label">Cart</span>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Storefront View -->
+  <main id="storefrontView">
+    <!-- Hero Section -->
+    <section class="hero-section" id="top">
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <span class="hero-pill">&#10024; Egypt 2026 Hardware Hub &bull; Official Local Warranty</span>
+          <h1 class="hero-title">VoltCore <span class="brand-ar-hero">فولت كور</span> — Next-Gen Rigs, Built Smarter.</h1>
+          <p class="hero-subtitle">
+            Explore 44 verified laptops, custom gaming towers, RTX 50-series GPUs, and pro displays in EGP with
+            instant spec comparison, Cairo/Giza delivery estimates, and A/B testable guest checkout.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#catalogSection" class="btn btn-primary">Explore 44 Products</a>
+            <button type="button" class="btn btn-secondary" id="quickFilterGpuBtn">Shop RTX 50 Series</button>
+          </div>
+        </div>
+        <div class="hero-highlights">
+          <div class="highlight-card">
+            <span class="highlight-num">44</span>
+            <span class="highlight-label">Verified Products</span>
+          </div>
+          <div class="highlight-card">
+            <span class="highlight-num">2-Day</span>
+            <span class="highlight-label">Cairo &amp; Giza</span>
+          </div>
+          <div class="highlight-card">
+            <span class="highlight-num">14%</span>
+            <span class="highlight-label">Transparent VAT</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Discovery Toolbar & Grid -->
+    <section class="catalog-section" id="catalogSection">
+      <div class="container">
+        <div class="discovery-bar">
+          <div class="category-pills" id="categoryPills" role="tablist" aria-label="Product Categories"></div>
+
+          <div class="sort-controls">
+            <label class="stock-toggle">
+              <input type="checkbox" id="inStockOnly" />
+              <span>In stock only</span>
+            </label>
+            <select id="sortSelect" class="sort-select" aria-label="Sort products">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price (EGP): Low to High</option>
+              <option value="price-desc">Price (EGP): High to Low</option>
+              <option value="rating-desc">Customer Rating</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="results-meta">
+          <p id="resultsCount" class="results-count">Showing 44 of 44 products</p>
+          <button type="button" id="resetFiltersBtn" class="link-reset-btn hidden">Reset all filters</button>
+        </div>
+
+        <div class="product-grid" id="productGrid" aria-live="polite"></div>
+
+        <div id="emptyState" class="empty-state hidden">
+          <h3>No matching hardware found</h3>
+          <p>Try adjusting your search keywords or resetting the active category filter.</p>
+          <button type="button" class="btn btn-primary" id="emptyResetBtn">Show All 44 Products</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dedicated Checkout View (Supports Design A 3-Step, Design B One-Page, Design C Redesign) -->
+  <section id="checkoutView" class="checkout-view hidden" aria-label="Checkout Journey">
+    <div class="container">
+      <div class="checkout-topbar">
+        <button type="button" class="btn btn-ghost" id="backToShopBtn">&larr; Continue Shopping</button>
+        <div class="checkout-mode-pill" id="checkoutModePill">Design A: 3-Step Guest Checkout</div>
+        <div class="checkout-security-note">&#128274; Encrypted Guest Checkout &bull; No Account Required</div>
+      </div>
+
+      <!-- Visual Step Indicator (Visible in Design A) -->
+      <ol class="stepper" id="checkoutStepper" aria-label="Checkout progress">
+        <li class="step active" data-step="1">
+          <span class="step-circle">1</span>
+          <span class="step-label">Shipping</span>
+        </li>
+        <li class="step" data-step="2">
+          <span class="step-circle">2</span>
+          <span class="step-label">Payment</span>
+        </li>
+        <li class="step" data-step="3">
+          <span class="step-circle">3</span>
+          <span class="step-label">Review &amp; Confirm</span>
+        </li>
+      </ol>
+
+      <div class="checkout-layout">
+        <!-- Left Column: Multi-step OR One-Page Form -->
+        <div class="checkout-main">
+          <!-- DESIGN A: STEP 1 -->
+          <form id="step1Form" class="checkout-card checkout-step-panel" novalidate>
+            <h2 class="checkout-heading">1. Contact &amp; Delivery Details</h2>
+            <p class="checkout-subtext">Checking out as a guest. Fields marked with <span class="req">*</span> are required.</p>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="fullName">Full Name <span class="req">*</span></label>
+                <input type="text" id="fullName" placeholder="e.g., Omar El-Sayed" required />
+                <span class="field-error" id="err-fullName"></span>
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address <span class="req">*</span></label>
+                <input type="email" id="email" placeholder="omar@example.com" required />
+                <span class="field-error" id="err-email"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Egyptian Mobile Number <span class="req">*</span></label>
+              <input type="tel" id="phone" placeholder="010 1234 5678" required />
+              <span class="field-hint">Used only by the courier for delivery coordination.</span>
+              <span class="field-error" id="err-phone"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="address">Street Address <span class="req">*</span></label>
+              <input type="text" id="address" placeholder="14 El-Tahrir St, Building 6, Apt 12" required />
+              <span class="field-error" id="err-address"></span>
+            </div>
+
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label for="city">City / Governorate <span class="req">*</span></label>
+                <input type="text" id="city" placeholder="Cairo / Giza / Alex" required />
+                <span class="field-error" id="err-city"></span>
+              </div>
+              <div class="form-group">
+                <label for="postalCode">Postal Code <span class="req">*</span></label>
+                <input type="text" id="postalCode" placeholder="11511" required />
+                <span class="field-error" id="err-postalCode"></span>
+              </div>
+              <div class="form-group">
+                <label for="deliveryNotes">Delivery Note <span class="opt">(Optional)</span></label>
+                <input type="text" id="deliveryNotes" placeholder="Call upon arrival" />
+              </div>
+            </div>
+
+            <div class="shipping-methods">
+              <h3 class="sub-heading">Choose Delivery Speed</h3>
+              <label class="radio-card selected">
+                <input type="radio" name="shippingMethod" value="standard" checked />
+                <div class="radio-card-body">
+                  <strong>Standard Insured Shipping</strong>
+                  <span>Arrives by <span class="date-standard"></span></span>
+                </div>
+                <span class="radio-price" id="standardShippingLabel">Free</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="shippingMethod" value="express" />
+                <div class="radio-card-body">
+                  <strong>Next-Day Priority Courier</strong>
+                  <span>Arrives by <span class="date-express"></span></span>
+                </div>
+                <span class="radio-price">EGP 250</span>
+              </label>
+            </div>
+
+            <div class="checkout-actions">
+              <button type="submit" class="btn btn-primary btn-lg">Continue to Payment &rarr;</button>
+            </div>
+          </form>
+
+          <!-- DESIGN A: STEP 2 -->
+          <form id="step2Form" class="checkout-card checkout-step-panel hidden" novalidate>
+            <h2 class="checkout-heading">2. Payment Method</h2>
+            <p class="checkout-subtext">All transactions are encrypted. Review your order on the next step.</p>
+
+            <div class="payment-options">
+              <label class="radio-card selected">
+                <input type="radio" name="paymentMethod" value="card" checked />
+                <div class="radio-card-body">
+                  <strong>Credit / Debit Card or Meeza</strong>
+                  <span>Visa, Mastercard, Meeza</span>
+                </div>
+                <span class="radio-price">&#128179;</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="paymentMethod" value="wallet" />
+                <div class="radio-card-body">
+                  <strong>InstaPay / Mobile Wallet</strong>
+                  <span>InstaPay, Vodafone Cash, Apple Pay</span>
+                </div>
+                <span class="radio-price">&#9889;</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="paymentMethod" value="cod" />
+                <div class="radio-card-body">
+                  <strong>Cash on Delivery (COD)</strong>
+                  <span>Inspect sealed box upon arrival</span>
+                </div>
+                <span class="radio-price">&#128181;</span>
+              </label>
+            </div>
+
+            <div id="cardFieldsBox" class="card-fields-box">
+              <div class="form-group">
+                <label for="cardName">Name on Card <span class="req">*</span></label>
+                <input type="text" id="cardName" placeholder="Omar El-Sayed" />
+                <span class="field-error" id="err-cardName"></span>
+              </div>
+              <div class="form-group">
+                <label for="cardNumber">Card Number <span class="req">*</span></label>
+                <input type="text" id="cardNumber" placeholder="4532 1234 5678 9012" maxlength="19" inputmode="numeric" />
+                <span class="field-error" id="err-cardNumber"></span>
+              </div>
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="cardExpiry">Expiry (MM/YY) <span class="req">*</span></label>
+                  <input type="text" id="cardExpiry" placeholder="08/29" maxlength="5" inputmode="numeric" />
+                  <span class="field-error" id="err-cardExpiry"></span>
+                </div>
+                <div class="form-group">
+                  <label for="cardCvv">Security Code (CVV) <span class="req">*</span></label>
+                  <input type="text" id="cardCvv" placeholder="123" maxlength="4" inputmode="numeric" />
+                  <span class="field-error" id="err-cardCvv"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="checkout-actions spread">
+              <button type="button" class="btn btn-secondary" id="backToStep1Btn">&larr; Back to Shipping</button>
+              <button type="submit" class="btn btn-primary btn-lg">Review Order &rarr;</button>
+            </div>
+          </form>
+
+          <!-- DESIGN A: STEP 3 -->
+          <div id="step3Panel" class="checkout-card checkout-step-panel hidden">
+            <h2 class="checkout-heading">3. Review &amp; Place Order</h2>
+            <p class="checkout-subtext">Please verify your shipping and payment details before confirmation.</p>
+
+            <div class="review-blocks">
+              <div class="review-box">
+                <div class="review-box-head">
+                  <h4>Shipping Destination</h4>
+                  <button type="button" class="link-btn" id="editShippingBtn">Edit</button>
+                </div>
+                <p id="reviewShippingText"></p>
+              </div>
+              <div class="review-box">
+                <div class="review-box-head">
+                  <h4>Payment &amp; Delivery</h4>
+                  <button type="button" class="link-btn" id="editPaymentBtn">Edit</button>
+                </div>
+                <p id="reviewPaymentText"></p>
+              </div>
+            </div>
+
+            <div class="review-items-list" id="reviewItemsList"></div>
+
+            <div class="checkout-actions spread">
+              <button type="button" class="btn btn-secondary" id="backToStep2Btn">&larr; Back to Payment</button>
+              <button type="button" class="btn btn-primary btn-lg" id="placeOrderBtn">Confirm &amp; Pay <span id="confirmPayAmount"></span></button>
+            </div>
+          </div>
+
+          <!-- DESIGN B & C: SIMPLIFIED ONE-PAGE CHECKOUT -->
+          <form id="onePageForm" class="checkout-card checkout-step-panel hidden" novalidate>
+            <div id="redesignBanner" class="redesign-banner hidden">
+              &#10024; <strong>Design C (Final Redesign):</strong> Streamlined one-page checkout with inline format hints, instant validation feedback, and 256-bit SSL assurance.
+            </div>
+
+            <div class="onepage-section">
+              <h2 class="checkout-heading">1. Guest Contact &amp; Delivery</h2>
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="opName">Full Name <span class="req">*</span></label>
+                  <input type="text" id="opName" placeholder="Omar El-Sayed" required />
+                  <span class="field-error" id="err-opName"></span>
+                </div>
+                <div class="form-group">
+                  <label for="opEmail">Email Address <span class="req">*</span></label>
+                  <input type="email" id="opEmail" placeholder="omar@example.com" required />
+                  <span class="field-error" id="err-opEmail"></span>
+                </div>
+                <div class="form-group">
+                  <label for="opPhone">Egyptian Mobile <span class="req">*</span></label>
+                  <input type="tel" id="opPhone" placeholder="010 1234 5678" required />
+                  <span class="field-error" id="err-opPhone"></span>
+                </div>
+                <div class="form-group">
+                  <label for="opCity">City / Governorate <span class="req">*</span></label>
+                  <input type="text" id="opCity" placeholder="Cairo" required />
+                  <span class="field-error" id="err-opCity"></span>
+                </div>
+                <div class="form-group full-span">
+                  <label for="opAddress">Street Address <span class="req">*</span></label>
+                  <input type="text" id="opAddress" placeholder="14 El-Tahrir St, Building 6, Apt 12" required />
+                  <span class="field-error" id="err-opAddress"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="onepage-section">
+              <h3 class="sub-heading">2. Delivery Speed</h3>
+              <div class="shipping-methods">
+                <label class="radio-card selected">
+                  <input type="radio" name="opShippingMethod" value="standard" checked />
+                  <div class="radio-card-body">
+                    <strong>Standard Insured Shipping</strong>
+                    <span>Arrives by <span class="date-standard"></span></span>
+                  </div>
+                  <span class="radio-price" id="opStandardLabel">Free</span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="opShippingMethod" value="express" />
+                  <div class="radio-card-body">
+                    <strong>Next-Day Priority Courier</strong>
+                    <span>Arrives by <span class="date-express"></span></span>
+                  </div>
+                  <span class="radio-price">EGP 250</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="onepage-section">
+              <h3 class="sub-heading">3. Payment <span id="opSslBadge" class="ssl-badge hidden">&#128274; 256-bit SSL Encrypted</span></h3>
+              <div class="payment-options">
+                <label class="radio-card selected">
+                  <input type="radio" name="opPaymentMethod" value="card" checked />
+                  <div class="radio-card-body">
+                    <strong>Card / Meeza</strong>
+                    <span>Visa, Mastercard, Meeza</span>
+                  </div>
+                  <span class="radio-price">&#128179;</span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="opPaymentMethod" value="wallet" />
+                  <div class="radio-card-body">
+                    <strong>InstaPay / Wallet</strong>
+                    <span>Instant transfer</span>
+                  </div>
+                  <span class="radio-price">&#9889;</span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="opPaymentMethod" value="cod" />
+                  <div class="radio-card-body">
+                    <strong>Cash on Delivery</strong>
+                    <span>Pay on arrival</span>
+                  </div>
+                  <span class="radio-price">&#128181;</span>
+                </label>
+              </div>
+
+              <div id="opCardBox" class="card-fields-box">
+                <div class="form-group">
+                  <label for="opCardNumber">Card Number <span class="req">*</span></label>
+                  <input type="text" id="opCardNumber" placeholder="4532 1234 5678 9012" maxlength="19" inputmode="numeric" />
+                  <span class="field-error" id="err-opCardNumber"></span>
+                </div>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="opCardExpiry">Expiry (MM/YY) <span class="req">*</span></label>
+                    <input type="text" id="opCardExpiry" placeholder="08/29" maxlength="5" inputmode="numeric" />
+                    <span class="field-error" id="err-opCardExpiry"></span>
+                  </div>
+                  <div class="form-group">
+                    <label for="opCardCvv" id="opCvvLabel">CVV <span class="req">*</span></label>
+                    <input type="text" id="opCardCvv" placeholder="123" maxlength="4" inputmode="numeric" />
+                    <span class="field-error" id="err-opCardCvv"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block btn-lg" id="opSubmitBtn">
+              Complete Purchase <span id="opPayAmount"></span>
+            </button>
+          </form>
+
+          <!-- STEP 4: Order Confirmation -->
+          <div id="confirmationPanel" class="checkout-card confirmation-panel hidden">
+            <div class="success-icon">&#10003;</div>
+            <h2>Order Confirmed!</h2>
+            <p class="confirm-subtitle">Thank you for shopping with VoltCore (فولت كور). A receipt has been sent to <strong id="confirmEmail"></strong>.</p>
+            <div class="order-receipt-meta">
+              <div><span>Order ID</span><strong id="confirmOrderId"></strong></div>
+              <div><span>Estimated Arrival</span><strong id="confirmEta"></strong></div>
+              <div><span>Total Paid</span><strong id="confirmTotal"></strong></div>
+            </div>
+
+            <!-- Post-Task Usability Survey (when Session is active) -->
+            <div id="postTaskSurvey" class="post-survey hidden">
+              <h3>CSE219 Post-Task Usability Feedback</h3>
+              <p>Completed in <strong id="surveyTime">0s</strong> with <strong id="surveyErrors">0</strong> validation errors.</p>
+              <div class="form-group">
+                <label for="surveyEase">How easy was the checkout? (1 = Very Difficult, 5 = Very Easy)</label>
+                <input type="range" id="surveyEase" min="1" max="5" value="5" />
+                <div class="range-labels"><span>1 (Hard)</span><span>3 (Neutral)</span><span>5 (Very Easy)</span></div>
+              </div>
+              <div class="form-group">
+                <label for="surveyNote">Qualitative Observation / Comment:</label>
+                <textarea id="surveyNote" rows="2" placeholder="e.g., Fast one-page flow, clear VAT breakdown..."></textarea>
+              </div>
+              <button type="button" id="saveSessionBtn" class="btn btn-primary btn-block">Save &amp; Open Results</button>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-lg" id="continueAfterOrderBtn">Return to Storefront</button>
+          </div>
+        </div>
+
+        <!-- Right Column: Persistent Order Summary -->
+        <aside class="checkout-sidebar" aria-label="Order Summary">
+          <div class="summary-card">
+            <h3>Order Summary</h3>
+            <div id="checkoutSummaryItems" class="summary-items"></div>
+            <div class="summary-divider"></div>
+            <div class="summary-row"><span>Subtotal</span><span id="summarySubtotal">EGP 0</span></div>
+            <div class="summary-row hidden" id="summaryDiscountRow"><span>Promo (SAVE10)</span><span id="summaryDiscount">-EGP 0</span></div>
+            <div class="summary-row"><span>Shipping</span><span id="summaryShipping">Free</span></div>
+            <div class="summary-row"><span>VAT (14% Included/Est.)</span><span id="summaryTax">EGP 0</span></div>
+            <div class="summary-divider"></div>
+            <div class="summary-row summary-total"><span>Total</span><span id="summaryTotal">EGP 0</span></div>
+            <div class="trust-footer">
+              <span>&#9989; 30-Day Hassle-Free Returns</span>
+              <span>&#128737; 2-Year Local Egypt Warranty</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Detail Modal -->
+  <div id="productModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close-btn modal-float-close" id="closeModalBtn" aria-label="Close product details">&times;</button>
+      <div class="modal-grid">
+        <div class="modal-image-wrap">
+          <img id="modalImg" src="" alt="" />
+          <span id="modalBadge" class="product-badge"></span>
+        </div>
+        <div class="modal-info">
+          <span id="modalCategory" class="modal-category"></span>
+          <h2 id="modalTitle" class="modal-title"></h2>
+          <div class="modal-rating-row">
+            <span id="modalRating" class="rating-stars"></span>
+            <span id="modalStock" class="stock-pill"></span>
+          </div>
+          <div class="modal-price-row">
+            <span id="modalPrice" class="modal-price"></span>
+            <span id="modalOldPrice" class="old-price"></span>
+          </div>
+          <p id="modalDesc" class="modal-desc"></p>
+
+          <div class="variant-section">
+            <span class="variant-label">Select Configuration:</span>
+            <div id="modalVariants" class="variant-buttons"></div>
+          </div>
+
+          <div class="specs-box">
+            <h4>Key Specifications</h4>
+            <ul id="modalSpecs" class="specs-list"></ul>
+          </div>
+
+          <div class="delivery-estimate-box">
+            &#128666; <strong>Estimated Delivery:</strong> Arrives by <span class="date-standard"></span> &bull; Free returns within 30 days.
+          </div>
+
+          <div class="modal-buy-actions">
+            <div class="qty-control">
+              <button type="button" class="qty-btn" id="modalQtyMinus" aria-label="Decrease quantity">&minus;</button>
+              <span id="modalQtyValue" class="qty-val">1</span>
+              <button type="button" class="qty-btn" id="modalQtyPlus" aria-label="Increase quantity">+</button>
+            </div>
+            <button type="button" class="btn btn-primary btn-block" id="modalAddToCartBtn">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Cart Drawer -->
+  <div id="cartOverlay" class="drawer-overlay hidden" aria-hidden="true"></div>
+  <aside id="cartDrawer" class="cart-drawer hidden" role="dialog" aria-modal="true" aria-label="Shopping Cart">
+    <div class="cart-drawer-header">
+      <h2>Your Cart (<span id="drawerItemCount">0</span>)</h2>
+      <button type="button" class="modal-close-btn" id="closeCartBtn" aria-label="Close cart">&times;</button>
+    </div>
+
+    <div id="freeShippingBar" class="free-shipping-bar"></div>
+    <div id="cartItemsContainer" class="cart-items-container"></div>
+
+    <div id="cartFooter" class="cart-drawer-footer hidden">
+      <div class="promo-row">
+        <input type="text" id="promoInput" class="promo-input" placeholder="Promo code (try SAVE10)" aria-label="Promo code" />
+        <button type="button" class="btn btn-secondary" id="applyPromoBtn">Apply</button>
+      </div>
+      <p id="promoFeedback" class="promo-feedback"></p>
+
+      <div class="cart-totals">
+        <div class="summary-row"><span>Subtotal</span><span id="cartSubtotal">EGP 0</span></div>
+        <div class="summary-row hidden" id="cartDiscountRow"><span>Discount (10%)</span><span id="cartDiscount">-EGP 0</span></div>
+        <div class="summary-row"><span>Shipping</span><span id="cartShipping">Free</span></div>
+        <div class="summary-row summary-total"><span>Estimated Total</span><span id="cartTotal">EGP 0</span></div>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-block btn-lg" id="proceedCheckoutBtn">Proceed to Guest Checkout &rarr;</button>
+    </div>
+  </aside>
+
+  <!-- Informed Consent Modal (CSE219 Ethics) -->
+  <div id="consentModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="consentTitle">
+    <div class="modal-dialog modal-narrow">
+      <button type="button" class="modal-close-btn modal-float-close" id="closeConsentBtn" aria-label="Close">&times;</button>
+      <div class="modal-pad">
+        <h2 id="consentTitle">Informed Consent — CSE219 Usability Study</h2>
+        <p class="modal-desc" style="margin-top:8px;">
+          You are invited to test VoltCore's checkout flow. We measure <strong>completion time</strong>, <strong>clicks</strong>, <strong>validation errors</strong>, and <strong>perceived ease</strong>.
+        </p>
+        <ul class="specs-list" style="margin: 12px 0 16px 18px;">
+          <li>All data is anonymized using a Participant ID (no real names stored).</li>
+          <li>Participation is voluntary; you may withdraw at any time.</li>
+          <li>Task: <em>Find any RTX Laptop or GPU, add it to cart, and complete checkout.</em></li>
+        </ul>
+        <div class="form-group">
+          <label for="consentPid">Participant ID:</label>
+          <input type="text" id="consentPid" value="P21" />
+        </div>
+        <label class="stock-toggle" style="margin: 12px 0;">
+          <input type="checkbox" id="consentCheck" />
+          <span>I consent to participate in this anonymized usability test.</span>
+        </label>
+        <button type="button" id="confirmConsentBtn" class="btn btn-primary btn-block" disabled>Begin Timed Task</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Experiment Results & Dataset Dashboard Modal -->
+  <div id="dashboardModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="dashTitle">
+    <div class="modal-dialog modal-wide">
+      <button type="button" class="modal-close-btn modal-float-close" id="closeDashBtn" aria-label="Close dashboard">&times;</button>
+      <div class="modal-pad">
+        <div class="dash-top">
+          <div>
+            <h2 id="dashTitle">CSE219 Experiment Results &amp; Cleaned Dataset</h2>
+            <p class="modal-desc">Between-Subjects Study: Design A (3-Step Control) vs. Design B (One-Page Experimental)</p>
+          </div>
+          <div class="dash-btns">
+            <button type="button" id="exportCsvBtn" class="btn btn-primary btn-sm">Export CSV</button>
+            <button type="button" id="resetDataBtn" class="btn btn-secondary btn-sm">Reset N=20</button>
+          </div>
+        </div>
+        <div id="dashStatsGrid" class="dash-stats-grid"></div>
+        <div id="dashCharts" class="dash-charts"></div>
+        <div class="table-wrap">
+          <table id="dashTable">
+            <thead>
+              <tr>
+                <th>ID</th><th>Design</th><th>Time</th><th>Clicks</th><th>Errors</th><th>Success</th><th>Ease</th><th>Note</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Clean Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="brand-text">VoltCore <span class="brand-ar">فولت كور</span></strong>
+        <p>Next-Gen PC &amp; Hardware Store &bull; CSE219 UX Experimentation Prototype.</p>
+      </div>
+      <div class="footer-links">
+        <span>Cairo &bull; Giza &bull; Alexandria</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
