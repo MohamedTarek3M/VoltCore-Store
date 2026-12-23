@@ -1,65 +1,66 @@
 // ============================================================================
-// VOLTCORE (فولت كور) — 44 HARDWARE PRODUCTS (EGP) + FULL CSE219 UX LAB FLOW
+// VOLTCORE — 44 ELECTRONICS & MAKER PRODUCTS (EGP) + FULL CSE219 UX LAB FLOW
+// Catalog, prices & product photos referenced from Most Electronics (mostelectronic.com), Abbassia, Cairo
 // ============================================================================
 
 const PRODUCTS = [
-  // --- LAPTOPS (10) ---
-  { id: "lap-01", name: "ASUS ROG Strix G16 (2026) RTX 5080", brand: "ASUS", category: "Laptops", price: 134999, oldPrice: 145500, rating: 4.9, reviews: 142, inStock: true, badge: "Flagship", image: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=800&q=80", shortDesc: "16\" 240Hz QHD+ gaming powerhouse with RTX 5080 16GB and Intel Core Ultra 9.", variants: ["32GB / 1TB SSD", "64GB / 2TB SSD (+EGP 18,500)"], variantPrices: [0, 18500], specs: ["CPU: Intel Core Ultra 9 275HX (24-Core)", "GPU: NVIDIA GeForce RTX 5080 Laptop 16GB GDDR7", "Display: 16\" 2560x1600 ROG Nebula 240Hz", "Warranty: 2-Year ASUS Egypt Official Warranty"] },
-  { id: "lap-02", name: "Apple MacBook Pro 14\" M4 Pro", brand: "Apple", category: "Laptops", price: 107999, oldPrice: null, rating: 4.9, reviews: 318, inStock: true, badge: "Best for Dev", image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80", shortDesc: "Liquid Retina XDR display, silent thermals, and all-day 22-hour battery life.", variants: ["24GB / 512GB Space Black", "24GB / 1TB Silver (+EGP 11,000)"], variantPrices: [0, 11000], specs: ["Chip: Apple M4 Pro (12-Core CPU, 16-Core GPU)", "Display: 14.2\" Liquid Retina XDR 120Hz", "Ports: 3x Thunderbolt 5, HDMI, SDXC, MagSafe 3", "Weight: 1.60 kg"] },
-  { id: "lap-03", name: "Lenovo Legion Pro 7i Gen 10", brand: "Lenovo", category: "Laptops", price: 123999, oldPrice: 132000, rating: 4.8, reviews: 96, inStock: true, badge: "Top Rated", image: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=800&q=80", shortDesc: "Vapor-chamber cooling engineered for AI model training and 1440p ultra gaming.", variants: ["32GB / 1TB RTX 5070 Ti", "64GB / 2TB RTX 5080 (+EGP 24,000)"], variantPrices: [0, 24000], specs: ["CPU: Intel Core Ultra 9 275HX", "GPU: NVIDIA RTX 5070 Ti 12GB GDDR7", "Display: 16\" OLED 240Hz 100% DCI-P3", "Keyboard: Per-Key RGB TrueStrike"] },
-  { id: "lap-04", name: "HP Victus 15 Gaming RTX 4050", brand: "HP", category: "Laptops", price: 63333, oldPrice: 68999, rating: 4.7, reviews: 245, inStock: true, badge: "Egypt Best Seller", image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80", shortDesc: "Core i7-13620H, 16GB RAM, and RTX 4050 6GB—ideal for engineering students.", variants: ["16GB / 512GB Mica Silver", "32GB / 1TB Mica Silver (+EGP 6,500)"], variantPrices: [0, 6500], specs: ["CPU: Intel Core i7-13620H (10-Core)", "GPU: NVIDIA GeForce RTX 4050 6GB", "Display: 15.6\" FHD IPS 144Hz Anti-Glare", "OS: Windows 11 Home"] },
-  { id: "lap-05", name: "Lenovo LOQ 15IRX9 Core i7 RTX 4050", brand: "Lenovo", category: "Laptops", price: 66999, oldPrice: 72500, rating: 4.8, reviews: 310, inStock: true, badge: "Student Favorite", image: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=800&q=80", shortDesc: "100% sRGB 144Hz gaming and CAD workstation with Intel Core i7-13650HX.", variants: ["16GB DDR5 / 512GB SSD", "24GB DDR5 / 1TB SSD (+EGP 5,200)"], variantPrices: [0, 5200], specs: ["CPU: Intel Core i7-13650HX (14-Core)", "GPU: NVIDIA GeForce RTX 4050 6GB 105W", "Display: 15.6\" FHD 144Hz 100% sRGB", "Color: Luna Grey"] },
-  { id: "lap-06", name: "MSI Cyborg 15 Max RTX 5060", brand: "MSI", category: "Laptops", price: 75999, oldPrice: 82999, rating: 4.7, reviews: 128, inStock: true, badge: "New 2026", image: "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?auto=format&fit=crop&w=800&q=80", shortDesc: "Next-gen Blackwell RTX 5060 8GB laptop with translucent chassis and 144Hz screen.", variants: ["16GB / 512GB SSD", "32GB / 1TB SSD (+EGP 7,500)"], variantPrices: [0, 7500], specs: ["CPU: Intel Core i7-13620H", "GPU: NVIDIA GeForce RTX 5060 8GB GDDR7", "Display: 15.6\" FHD 144Hz IPS-Level", "Weight: 1.98 kg"] },
-  { id: "lap-07", name: "ASUS TUF Gaming F16 RTX 5050", brand: "ASUS", category: "Laptops", price: 72499, oldPrice: 78000, rating: 4.8, reviews: 184, inStock: true, badge: "Military Grade", image: "https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?auto=format&fit=crop&w=800&q=80", shortDesc: "16:10 FHD+ 144Hz display with Core i5-14450HX and DLSS 4 RTX 5050 graphics.", variants: ["16GB / 512GB Jaeger Gray", "32GB / 1TB Jaeger Gray (+EGP 6,800)"], variantPrices: [0, 6800], specs: ["CPU: Intel Core i5-14450HX", "GPU: NVIDIA GeForce RTX 5050 8GB", "Display: 16\" FHD+ (1920x1200) 144Hz", "Durability: MIL-STD-810H Certified"] },
-  { id: "lap-08", name: "Apple MacBook Air 13\" M3", brand: "Apple", category: "Laptops", price: 59500, oldPrice: 63999, rating: 4.9, reviews: 410, inStock: true, badge: "Ultra-Portable", image: "https://images.unsplash.com/photo-1541807084-5c52b6b3adef?auto=format&fit=crop&w=800&q=80", shortDesc: "Fanless 1.24 kg aluminum laptop with Liquid Retina display and 18-hour battery.", variants: ["16GB / 256GB Midnight", "16GB / 512GB Starlight (+EGP 9,500)"], variantPrices: [0, 9500], specs: ["Chip: Apple M3 (8-Core CPU, 10-Core GPU)", "Memory: 16GB Unified RAM", "Display: 13.6\" Liquid Retina 500 nits", "Weight: 1.24 kg"] },
-  { id: "lap-09", name: "Dell XPS 15 OLED Creator", brand: "Dell", category: "Laptops", price: 91999, oldPrice: 99500, rating: 4.7, reviews: 124, inStock: true, badge: "3.5K OLED", image: "https://images.unsplash.com/photo-1587614382346-4ec70e388b28?auto=format&fit=crop&w=800&q=80", shortDesc: "CNC-machined aluminum ultrabook with a 3.5K InfinityEdge OLED touchscreen.", variants: ["16GB / 1TB SSD", "32GB / 2TB SSD (+EGP 13,500)"], variantPrices: [0, 13500], specs: ["CPU: Intel Core Ultra 7 255H", "GPU: NVIDIA GeForce RTX 4060 8GB", "Display: 15.6\" 3.5K OLED Touch", "Audio: Quad-Speaker Studio Design"] },
-  { id: "lap-10", name: "Lenovo IdeaPad Slim 5 Core i5", brand: "Lenovo", category: "Laptops", price: 29999, oldPrice: 32500, rating: 4.6, reviews: 275, inStock: true, badge: "Everyday Value", image: "https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=800&q=80", shortDesc: "Sleek metallic daily laptop for university, office apps, and programming.", variants: ["16GB / 512GB Cloud Grey"], variantPrices: [0], specs: ["CPU: Intel Core i5-13420H", "RAM: 16GB LPDDR5", "Storage: 512GB NVMe SSD", "Display: 15.3\" WUXGA IPS 300 nits"] },
+  // --- DEVELOPMENT BOARDS (7) ---
+  { id: "dev-01", name: "Arduino UNO Rev3 (A65) Clone", brand: "Arduino", category: "Development Boards", price: 349, oldPrice: 430, rating: 4.8, reviews: 214, inStock: true, badge: "Maker Classic", image: "https://mostelectronic.com/wp-content/uploads/2022/08/Arduino-uno-430x430.jpg", shortDesc: "Classic ATmega328P UNO-compatible board with CH340 USB-serial for learning, prototyping and shields.", variants: ["Arduino UNO + Mini USB Cable", "Arduino UNO + 1.5m USB Cable"], variantPrices: [0, 0], specs: ["MCU: ATmega328P @ 16MHz (CH340 USB-serial)", "I/O: 14 Digital (6 PWM), 6 Analog Inputs", "Memory: 32KB Flash, 2KB SRAM, 1KB EEPROM", "Power: 5V USB or 7–12V DC input"] },
+  { id: "dev-02", name: "ESP32-S 30Pin Development Board with CP2102 (Micro USB)", brand: "Espressif", category: "Development Boards", price: 299, oldPrice: 341, rating: 4.8, reviews: 188, inStock: true, badge: "Best Seller", image: "https://mostelectronic.com/wp-content/uploads/2022/08/esp32-development-kit-30pin_1024x1024-430x430.webp", shortDesc: "30-pin ESP32-S dev board with CP2102 USB-serial, Wi-Fi and Bluetooth for IoT and robotics projects.", variants: ["30-Pin ESP32-S (CP2102 · Micro USB)"], variantPrices: [0], specs: ["MCU: Dual-core ESP32 @ 240MHz", "Wireless: Wi-Fi 802.11 b/g/n + Bluetooth 4.2", "USB-Serial: CP2102 (Micro USB)", "I/O: 30-pin breakout — ADC, DAC, PWM, I2C, SPI"] },
+  { id: "dev-03", name: "ESP32-CAM Development Board (OV2640 Camera)", brand: "Espressif", category: "Development Boards", price: 599, oldPrice: 672, rating: 4.7, reviews: 142, inStock: true, badge: "Camera + Wi-Fi", image: "https://mostelectronic.com/wp-content/uploads/2022/11/ESP32-CAM-430x430.webp", shortDesc: "ESP32 board with OV2640 camera and microSD slot for Wi-Fi video streaming and edge AI imaging.", variants: ["ESP32-CAM + OV2640 Camera"], variantPrices: [0], specs: ["Camera: OV2640 (2MP) with microSD card slot", "Wireless: Wi-Fi + Bluetooth (ESP32-S)", "I/O: GPIO, UART, SPI, I2C, PWM, ADC", "Power: 5V via 2x4 header (USB-TTL adapter needed to flash)"] },
+  { id: "dev-04", name: "ESP32-C3 Super Mini Development Module (Pre-Soldered)", brand: "Espressif", category: "Development Boards", price: 275, oldPrice: 350, rating: 4.7, reviews: 126, inStock: true, badge: "Tiny & Fast", image: "https://mostelectronic.com/wp-content/uploads/2025/12/ESP32-C3-Super-Mini-Development-Module-430x430.jpg", shortDesc: "Thumb-sized ESP32-C3 RISC-V board with USB-C, Wi-Fi, Bluetooth 5 and pre-soldered headers.", variants: ["ESP32-C3 Super Mini (Pre-Soldered Headers)"], variantPrices: [0], specs: ["MCU: Single-core RISC-V ESP32-C3 @ 160MHz", "Wireless: Wi-Fi + Bluetooth 5 (LE)", "Connector: USB Type-C (native USB)", "Headers: Pre-soldered pin headers"] },
+  { id: "dev-05", name: "STM32F103C8T6 STM32 Development Board (Original)", brand: "STMicroelectronics", category: "Development Boards", price: 160, oldPrice: 263, rating: 4.8, reviews: 96, inStock: true, badge: "Blue Pill", image: "https://mostelectronic.com/wp-content/uploads/2025/08/Screenshot-2026-11-10-192159-430x350.png", shortDesc: "Original-chip STM32F103C8T6 Blue Pill (72MHz Cortex-M3) for embedded and RTOS projects.", variants: ["Blue Pill — STM32F103C8T6 (Original Chip)"], variantPrices: [0], specs: ["MCU: ARM Cortex-M3 STM32F103C8T6 @ 72MHz", "Memory: 64KB Flash, 20KB SRAM", "I/O: USART, I2C, SPI, CAN, USB", "Board: Blue Pill with 2x20 pin headers"] },
+  { id: "dev-06", name: "Raspberry Pi 5 Model B — 8GB RAM (Made in UK)", brand: "Raspberry Pi", category: "Development Boards", price: 15000, oldPrice: 15500, rating: 4.9, reviews: 276, inStock: true, badge: "Flagship SBC", image: "https://mostelectronic.com/wp-content/uploads/2023/12/s-l1600-430x430.png", shortDesc: "UK-made Raspberry Pi 5 Model B with 8GB LPDDR4X, Cortex-A76 CPU, dual 4K output and PCIe.", variants: ["8GB RAM — Board Only"], variantPrices: [0], specs: ["CPU: Quad-core ARM Cortex-A76 @ 2.4GHz", "RAM: 8GB LPDDR4X", "Ports: 2x USB 3.0, 2x USB 2.0, dual micro-HDMI, PCIe", "Power: 5V/5A USB-C (PSU sold separately)"] },
+  { id: "dev-07", name: "Raspberry Pi Pico 2 W", brand: "Raspberry Pi", category: "Development Boards", price: 1099, oldPrice: 1150, rating: 4.9, reviews: 118, inStock: true, badge: "New Wireless", image: "https://mostelectronic.com/wp-content/uploads/2026/09/Screenshot-2026-09-01-154420-430x359.png", shortDesc: "New RP2350 wireless Pico with 2.4GHz Wi-Fi, Bluetooth and 26 GPIO for IoT and maker builds.", variants: ["Raspberry Pi Pico 2 W"], variantPrices: [0], specs: ["MCU: RP2350 dual Cortex-M33 / RISC-V @ 150MHz", "Memory: 520KB SRAM, 4MB Flash", "Wireless: 2.4GHz Wi-Fi + Bluetooth", "I/O: 26 GPIO, PWM, ADC, I2C, SPI, UART, PIO"] },
 
-  // --- DESKTOP PCs (6) ---
-  { id: "pc-01", name: "VoltCore Ascent X3D Gaming Tower", brand: "VoltCore", category: "Desktop PCs", price: 128999, oldPrice: 139000, rating: 4.9, reviews: 88, inStock: true, badge: "4K Flagship", image: "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?auto=format&fit=crop&w=800&q=80", shortDesc: "Custom-built 4K beast powered by Ryzen 7 9800X3D and RTX 5080 16GB GDDR7.", variants: ["32GB DDR5 / 2TB NVMe", "64GB DDR5 / 4TB NVMe (+EGP 17,000)"], variantPrices: [0, 17000], specs: ["CPU: AMD Ryzen 7 9800X3D + 360mm AIO Liquid Cooler", "GPU: NVIDIA GeForce RTX 5080 16GB GDDR7", "Motherboard: X870 Wi-Fi 7 ATX", "PSU: 850W 80+ Gold ATX 3.1"] },
-  { id: "pc-02", name: "VoltCore Hero RTX 5060 Ti Build", brand: "VoltCore", category: "Desktop PCs", price: 60000, oldPrice: 67500, rating: 4.8, reviews: 156, inStock: true, badge: "Best Value Rig", image: "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=800&q=80", shortDesc: "Ryzen 5 9500F + RTX 5060 Ti 16GB + 16GB DDR5 ready for 1440p ultra settings.", variants: ["16GB DDR5 / 512GB NVMe", "32GB DDR5 / 1TB NVMe (+EGP 6,200)"], variantPrices: [0, 6200], specs: ["CPU: AMD Ryzen 5 9500F (6-Core / 12-Thread)", "GPU: NVIDIA GeForce RTX 5060 Ti 16GB GDDR7", "RAM: 16GB DDR5-6000", "Case: High-Airflow Mesh Mid-Tower"] },
-  { id: "pc-03", name: "VoltCore Starter RTX 5050 Gaming PC", brand: "VoltCore", category: "Desktop PCs", price: 36999, oldPrice: 42500, rating: 4.7, reviews: 214, inStock: true, badge: "Budget Gaming", image: "https://images.unsplash.com/photo-1583418855574-dcb771a0c46b?auto=format&fit=crop&w=800&q=80", shortDesc: "Affordable 1080p esports tower with Ryzen 5 5600, RTX 5050 8GB, and 16GB RAM.", variants: ["16GB RAM / 512GB NVMe"], variantPrices: [0], specs: ["CPU: AMD Ryzen 5 5600 (6-Core / 12-Thread)", "GPU: ASUS RTX 5050 8GB GDDR6", "RAM: 16GB DDR4-3200 Dual-Channel", "PSU: 650W 80+ Bronze"] },
-  { id: "pc-04", name: "VoltCore Studio AI Workstation", brand: "VoltCore", category: "Desktop PCs", price: 169999, oldPrice: 182000, rating: 4.9, reviews: 47, inStock: true, badge: "AI & 3D Pro", image: "https://images.unsplash.com/photo-1547082299-de196ea013d6?auto=format&fit=crop&w=800&q=80", shortDesc: "Whisper-quiet workstation tuned for local LLMs, Blender 3D, and 4K editing.", variants: ["64GB DDR5 / 2TB NVMe", "128GB DDR5 / 4TB NVMe (+EGP 26,000)"], variantPrices: [0, 26000], specs: ["CPU: Intel Core Ultra 9 285K (24-Core)", "GPU: NVIDIA GeForce RTX 5080 16GB GDDR7", "Cooling: Noctua NH-D15 Dual-Tower", "Networking: 10GbE + Wi-Fi 7"] },
-  { id: "pc-05", name: "Apple Mac Mini M4 Compact Desktop", brand: "Apple", category: "Desktop PCs", price: 38999, oldPrice: 41500, rating: 4.9, reviews: 192, inStock: true, badge: "Ultra-Compact", image: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=800&q=80", shortDesc: "5x5 inch aluminum desktop powerhouse with M4 chip and front USB-C ports.", variants: ["16GB / 256GB SSD", "16GB / 512GB SSD (+EGP 10,500)"], variantPrices: [0, 10500], specs: ["Chip: Apple M4 (10-Core CPU, 10-Core GPU)", "Memory: 16GB Unified RAM", "Ports: 3x Thunderbolt 4, 2x USB-C, HDMI", "Power: Whisper-Silent Operation"] },
-  { id: "pc-06", name: "VoltCore Core i5-14400F RTX 5070 Rig", brand: "VoltCore", category: "Desktop PCs", price: 78500, oldPrice: 84000, rating: 4.8, reviews: 112, inStock: true, badge: "1440p Sweet Spot", image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=800&q=80", shortDesc: "Balanced 1440p high-FPS build with 32GB DDR5 and Gigabyte RTX 5070 12GB.", variants: ["32GB DDR5 / 1TB NVMe Black", "32GB DDR5 / 2TB NVMe White (+EGP 5,500)"], variantPrices: [0, 5500], specs: ["CPU: Intel Core i5-14400F (10-Core)", "GPU: NVIDIA GeForce RTX 5070 12GB GDDR7", "RAM: 32GB DDR5-6000", "PSU: 750W 80+ Gold Modular"] },
+  // --- SENSORS (7) ---
+  { id: "sen-01", name: "HC-SR04 Ultrasonic Distance Sensor Module (2cm–400cm)", brand: "HC-SR04", category: "Sensors", price: 42, oldPrice: 54, rating: 4.8, reviews: 302, inStock: true, badge: "Top Seller", image: "https://mostelectronic.com/wp-content/uploads/2022/08/Ultrasonic-Sensor-HC-SR04-430x430.png", shortDesc: "Contactless ultrasonic ranging from 2cm–400cm with 3mm accuracy for robots and level sensing.", variants: ["HC-SR04 Ultrasonic Module"], variantPrices: [0], specs: ["Range: 2cm–400cm, accuracy up to 3mm", "Supply: 5V DC, 40kHz ultrasonic", "Interface: 4-pin (VCC, Trig, Echo, GND)", "Beam angle: ~15°"] },
+  { id: "sen-02", name: "DHT11 Digital Humidity & Temperature Sensor Module", brand: "DHT11", category: "Sensors", price: 49, oldPrice: 60, rating: 4.6, reviews: 236, inStock: true, badge: "Classic Pick", image: "https://mostelectronic.com/wp-content/uploads/2022/08/DHT11-Module-300x300-1.jpg", shortDesc: "Digital temperature and humidity module with single-wire readout for weather stations and smart homes.", variants: ["DHT11 Module (3-Pin)"], variantPrices: [0], specs: ["Measurement: Temperature + relative humidity", "Temp range: 0–50°C (±2°C)", "Humidity range: 20–90% RH (±5%)", "Interface: 3-pin single-wire digital"] },
+  { id: "sen-03", name: "PIR Motion Sensor (HC-SR501)", brand: "HC-SR501", category: "Sensors", price: 49.5, oldPrice: 59, rating: 4.7, reviews: 198, inStock: true, badge: "Motion Detect", image: "https://mostelectronic.com/wp-content/uploads/2022/08/HC-SR501-1-430x430.jpg", shortDesc: "Adjustable PIR motion detector with 5–300s delay, up to 7m range and 3.3V TTL output.", variants: ["HC-SR501 PIR Module"], variantPrices: [0], specs: ["Sensor: Passive infrared (PIR) motion", "Delay: adjustable 5–300 seconds", "Sensitivity: adjustable detection range up to ~7m", "Supply: 4.5–20V DC, 3.3V TTL output"] },
+  { id: "sen-04", name: "MPU-6050 6-DOF IMU Sensor Module", brand: "MPU-6050", category: "Sensors", price: 130, oldPrice: 172, rating: 4.8, reviews: 164, inStock: true, badge: "6-Axis IMU", image: "https://mostelectronic.com/wp-content/uploads/2022/08/MPU6050-Module-430x368.jpg", shortDesc: "6-DOF accelerometer + gyroscope IMU with I2C interface for balancing robots, drones and motion sensing.", variants: ["MPU-6050 GY-521 Module (I2C)"], variantPrices: [0], specs: ["Axes: 3-axis accelerometer + 3-axis gyroscope", "Interface: I2C (address 0x68)", "Supply: 3.3–5V with onboard regulator", "Resolution: 16-bit ADC per axis, DMP support"] },
+  { id: "sen-05", name: "MFRC-522 RFID Read/Write Module (13.56 MHz)", brand: "MFRC522", category: "Sensors", price: 84, oldPrice: 109, rating: 4.7, reviews: 176, inStock: true, badge: "Reader + Tags", image: "https://mostelectronic.com/wp-content/uploads/2022/08/RFID-Read-Write-Module-MFRC-522-13.56-Mhz-430x430.jpg", shortDesc: "13.56MHz SPI RFID reader/writer module supplied with a card and key tag for access-control builds.", variants: ["RC522 Module + Card + Key Tag"], variantPrices: [0], specs: ["Frequency: 13.56 MHz contactless RFID", "Chip: MFRC522 with SPI interface", "Supply: 3.3V (IRQ, RST, SDA, SCK, MOSI, MISO)", "Includes: RFID card + key tag"] },
+  { id: "sen-06", name: "MQ-2 Smoke / Butane / Hydrogen Gas Sensor Module", brand: "MQ-2", category: "Sensors", price: 82, oldPrice: 105, rating: 4.6, reviews: 153, inStock: true, badge: "Gas Alert", image: "https://mostelectronic.com/wp-content/uploads/2022/08/MQ-2-600x600-1-430x430.jpg", shortDesc: "Gas sensor module for smoke, LPG, butane and hydrogen with analog and digital outputs.", variants: ["MQ-2 Gas Sensor Module"], variantPrices: [0], specs: ["Detects: Smoke, LPG, butane, propane, hydrogen", "Outputs: Analog + digital comparator output", "Supply: 5V DC (heater preheat required)", "Threshold: adjustable potentiometer"] },
+  { id: "sen-07", name: "Waterproof DS18B20 Digital Temperature Sensor (1m)", brand: "DS18B20", category: "Sensors", price: 83.49, oldPrice: 87.31, rating: 4.8, reviews: 132, inStock: true, badge: "Waterproof", image: "https://mostelectronic.com/wp-content/uploads/2023/09/DS18B20-Waterproof-Digital-Thermal-Probe-1M-430x430.jpg", shortDesc: "Waterproof stainless-steel digital temperature probe with 1m cable and −55°C to +125°C range.", variants: ["1m Waterproof Probe"], variantPrices: [0], specs: ["Sensor: DS18B20 digital 1-Wire", "Range: −55°C to +125°C (±0.5°C)", "Probe: waterproof stainless steel, 1m cable", "Supply: 3.0–5.5V (needs 4.7kΩ pull-up)"] },
 
-  // --- GPUs (7) ---
-  { id: "gpu-01", name: "ASUS Prime GeForce RTX 5080 OC 16GB", brand: "ASUS", category: "GPUs", price: 96999, oldPrice: 105000, rating: 4.9, reviews: 174, inStock: true, badge: "4K Ultra", image: "https://images.unsplash.com/photo-1591488320449-011701bb6704?auto=format&fit=crop&w=800&q=80", shortDesc: "Blackwell architecture with 16GB GDDR7, DLSS 4 Frame Gen, and SFF-ready 2.5-slot cooler.", variants: ["Prime OC 16GB", "TUF Gaming OC 16GB (+EGP 15,000)"], variantPrices: [0, 15000], specs: ["Memory: 16GB GDDR7 (256-bit, 960 GB/s)", "Interface: PCIe 5.0 x16, 3x DP 2.1, HDMI 2.1b", "Power: 360W TDP (850W PSU Recommended)", "Warranty: 3-Year Local Warranty"] },
-  { id: "gpu-02", name: "ASUS Prime GeForce RTX 5070 Ti 16GB", brand: "ASUS", category: "GPUs", price: 56666, oldPrice: 62000, rating: 4.9, reviews: 203, inStock: true, badge: "Editor's Choice", image: "https://images.unsplash.com/photo-1587202372634-32705e3bf49c?auto=format&fit=crop&w=800&q=80", shortDesc: "16GB GDDR7 VRAM sweet-spot card for 1440p ultra gaming and PyTorch AI training.", variants: ["Prime OC 16GB", "TUF Gaming OC 16GB (+EGP 8,300)"], variantPrices: [0, 8300], specs: ["Memory: 16GB GDDR7 (896 GB/s Bandwidth)", "CUDA Cores: 8,960 with 5th-Gen Tensor Cores", "Power: 300W TDP (750W PSU Recommended)", "Cooling: Triple Axial-Tech Fans"] },
-  { id: "gpu-03", name: "Gigabyte GeForce RTX 5070 Windforce 12GB", brand: "Gigabyte", category: "GPUs", price: 49999, oldPrice: 53499, rating: 4.8, reviews: 265, inStock: true, badge: "Popular 1440p", image: "https://images.unsplash.com/photo-1555617981-dac3880eac6e?auto=format&fit=crop&w=800&q=80", shortDesc: "Compact, power-efficient 1440p GPU with DLSS 4 Multi-Frame Generation.", variants: ["Windforce OC Black", "Eagle OC White (+EGP 2,500)"], variantPrices: [0, 2500], specs: ["Memory: 12GB GDDR7 (192-bit)", "Power: 250W TDP (650W PSU Recommended)", "Cooling: Alternate-Spinning 3x Fans", "Warranty: 3-Year Coverage"] },
-  { id: "gpu-04", name: "ASUS Dual GeForce RTX 5060 Ti 16GB", brand: "ASUS", category: "GPUs", price: 42199, oldPrice: 45999, rating: 4.8, reviews: 189, inStock: true, badge: "16GB VRAM Value", image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80", shortDesc: "High-capacity 16GB GDDR7 memory in a compact dual-fan shroud for creators & gamers.", variants: ["16GB GDDR7 White OC", "8GB GDDR7 Dual OC (-EGP 8,700)"], variantPrices: [0, -8700], specs: ["Memory: 16GB GDDR7 (128-bit)", "Power: 180W TDP (600W PSU Recommended)", "Fans: Dual Ball-Bearing 0dB Technology", "Outputs: 3x DP 2.1, 1x HDMI 2.1b"] },
-  { id: "gpu-05", name: "ASUS Prime GeForce RTX 5060 8GB OC", brand: "ASUS", category: "GPUs", price: 29999, oldPrice: 32999, rating: 4.7, reviews: 310, inStock: true, badge: "Best 1080p Card", image: "https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=800&q=80", shortDesc: "Ultra-efficient GDDR7 GPU delivering high frame rates at 1080p & 1440p.", variants: ["8GB GDDR7 Dual OC"], variantPrices: [0], specs: ["Memory: 8GB GDDR7", "Features: DLSS 4 + NVIDIA Reflex 2", "Power: 145W TDP (550W PSU Recommended)", "Length: 227mm Fits Any Case"] },
-  { id: "gpu-06", name: "Gigabyte GeForce RTX 5050 Gaming OC 8GB", brand: "Gigabyte", category: "GPUs", price: 19999, oldPrice: 22799, rating: 4.6, reviews: 145, inStock: true, badge: "Entry RTX 50", image: "https://images.unsplash.com/photo-1562976540-1502c2145186?auto=format&fit=crop&w=800&q=80", shortDesc: "Affordable entry into DLSS 4 frame generation and hardware AV1 encoding.", variants: ["8GB GDDR6 Gaming OC"], variantPrices: [0], specs: ["Memory: 8GB GDDR6", "Power: 130W TDP", "Cooling: Windforce Dual-Fan", "Warranty: 3-Year Local Warranty"] },
-  { id: "gpu-07", name: "Sapphire PULSE Radeon RX 9070 XT 16GB", brand: "AMD", category: "GPUs", price: 38999, oldPrice: 42500, rating: 4.8, reviews: 119, inStock: false, badge: "Restocking Soon", image: "https://images.unsplash.com/photo-1555617766-c94804975da3?auto=format&fit=crop&w=800&q=80", shortDesc: "RDNA 4 rasterization champion with 16GB VRAM and FSR 4 AI upscaling.", variants: ["PULSE 16GB", "NITRO+ 16GB (+EGP 4,500)"], variantPrices: [0, 4500], specs: ["Memory: 16GB GDDR6 (256-bit)", "Features: FSR 4 AI Upscaling + Dual AV1", "Power: 304W TDP (750W PSU Recommended)", "Outputs: 2x DP 2.1a, 2x HDMI 2.1b"] },
+  // --- MOTORS & ROBOTICS (6) ---
+  { id: "mot-01", name: "SG90 180° Micro Servo Motor (Plastic Gear)", brand: "Tower Pro", category: "Motors & Robotics", price: 85, oldPrice: 101, rating: 4.7, reviews: 268, inStock: true, badge: "Starter Servo", image: "https://mostelectronic.com/wp-content/uploads/2022/08/Servo-Motor-SG90-430x430.jpg", shortDesc: "9g micro servo with 180° movement and plastic gears for pan-tilt mounts, arms and RC models.", variants: ["SG90 180° Micro Servo (Plastic Gear)"], variantPrices: [0], specs: ["Rotation: 180° (positional)", "Gear: plastic, ~9g micro servo", "Torque: ~1.8 kg·cm at 4.8V", "Supply: 4.8–6V, 3-wire PWM"] },
+  { id: "mot-02", name: "MG996 180° Servo Motor (Metal Gear)", brand: "Tower Pro", category: "Motors & Robotics", price: 214.5, oldPrice: 258, rating: 4.8, reviews: 185, inStock: true, badge: "Metal Gear", image: "https://mostelectronic.com/wp-content/uploads/2022/08/Servo20Motor20Metal20Gear20MG996-430x430.jpeg", shortDesc: "High-torque metal-gear servo with 180° rotation and up to 10kg·cm for robot arms and heavy linkages.", variants: ["MG996 180° Servo (Metal Gear)"], variantPrices: [0], specs: ["Rotation: 180°", "Gear: all-metal high-torque gear train", "Torque: up to 10 kg·cm at 4.8–7.2V", "Connector: 3-pin PWM (signal, VCC, GND)"] },
+  { id: "mot-03", name: "NEMA 17 Stepper Motor 17HS8401", brand: "NEMA 17", category: "Motors & Robotics", price: 490, oldPrice: 549, rating: 4.8, reviews: 142, inStock: true, badge: "3D Printer Pick", image: "https://mostelectronic.com/wp-content/uploads/2025/10/NEMA-17-Stepper-Motor-17HS8401-430x430.jpg", shortDesc: "1.8° bipolar NEMA 17 stepper with 5mm shaft for 3D printers, CNC axes and robotics.", variants: ["17HS8401 — 1.8° Bipolar (4-Wire)"], variantPrices: [0], specs: ["Frame: NEMA 17 (42mm), 4-wire bipolar", "Step angle: 1.8° (200 steps/rev)", "Shaft: 5mm round with flat", "Use: 3D printers, CNC axes, camera sliders"] },
+  { id: "mot-04", name: "L298N Dual Full H-Bridge Motor Driver", brand: "L298N", category: "Motors & Robotics", price: 49.5, oldPrice: 65, rating: 4.7, reviews: 207, inStock: true, badge: "Dual H-Bridge", image: "https://mostelectronic.com/wp-content/uploads/2025/08/l298-motor-driver-ic-800x800-1-1-430x430.png", shortDesc: "Dual H-bridge module for controlling two DC motors or one stepper with direction and PWM speed.", variants: ["L298N Dual H-Bridge Module"], variantPrices: [0], specs: ["Bridge: dual full H-bridge, drives 2 DC motors", "Motor supply: up to 35V (separate VIN)", "Logic supply: 5V onboard regulator", "Control: direction + PWM speed per channel"] },
+  { id: "mot-05", name: "A4988 Stepper Motor Driver (2A)", brand: "A4988", category: "Motors & Robotics", price: 85, oldPrice: 95, rating: 4.6, reviews: 171, inStock: true, badge: "Silent Steps", image: "https://mostelectronic.com/wp-content/uploads/2022/08/driver-moteur-pololu-a4988-430x430.jpg", shortDesc: "A4988 microstepping stepper driver rated up to 2A per phase — standard for NEMA 17 builds.", variants: ["A4988 Driver Module"], variantPrices: [0], specs: ["Driver: A4988 microstepping (up to 1/16 step)", "Current: up to 2A per phase with heatsink", "Inputs: STEP + DIR, 3.3V/5V logic", "Motor supply: 8–35V DC"] },
+  { id: "mot-06", name: "Robot Car Chassis Kit — 2 Layer (4WD)", brand: "Robot Car", category: "Motors & Robotics", price: 370, oldPrice: 493, rating: 4.7, reviews: 128, inStock: true, badge: "Robot Base", image: "https://mostelectronic.com/wp-content/uploads/2024/10/Resized_4WD_Robot_Car_500x500-430x430.png", shortDesc: "2-layer acrylic 4WD robot car kit with four geared TT motors and wheels, ready for Arduino.", variants: ["2-Layer 4WD Chassis Kit"], variantPrices: [0], specs: ["Drive: 4WD with 4 geared TT DC motors", "Layers: 2 acrylic plates + mounting hardware", "Wheels: 4 rubber wheels (65mm)", "Controllers: ready for Arduino / ESP32 + motor driver"] },
 
-  // --- CPUs (6) ---
-  { id: "cpu-01", name: "AMD Ryzen 7 9800X3D Processor", brand: "AMD", category: "CPUs", price: 23690, oldPrice: 26500, rating: 5.0, reviews: 412, inStock: true, badge: "#1 Gaming CPU", image: "https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?auto=format&fit=crop&w=800&q=80", shortDesc: "2nd-Gen 3D V-Cache delivers unmatched gaming frame rates on Socket AM5.", variants: ["Retail Box", "Box + Thermal Grizzly Paste (+EGP 650)"], variantPrices: [0, 650], specs: ["Cores / Threads: 8 Cores / 16 Threads (Zen 5)", "Boost Clock: Up to 5.2 GHz (Unlocked)", "Cache: 96 MB L3 3D V-Cache", "Socket: AM5 (120W TDP)"] },
-  { id: "cpu-02", name: "AMD Ryzen 9 9950X3D 16-Core CPU", brand: "AMD", category: "CPUs", price: 51500, oldPrice: 55000, rating: 4.9, reviews: 94, inStock: true, badge: "Ultimate Flagship", image: "https://images.unsplash.com/photo-1555617981-dac3880eac6e?auto=format&fit=crop&w=800&q=80", shortDesc: "16 Zen 5 cores with 192MB total cache for extreme rendering and 4K gaming.", variants: ["Retail Box"], variantPrices: [0], specs: ["Cores / Threads: 16 Cores / 32 Threads", "Boost Clock: Up to 5.6 GHz", "Cache: 192 MB Total Cache", "Socket: AM5"] },
-  { id: "cpu-03", name: "Intel Core i9-14900K (24-Core)", brand: "Intel", category: "CPUs", price: 30750, oldPrice: 33500, rating: 4.7, reviews: 215, inStock: true, badge: "6.0 GHz Turbo", image: "https://images.unsplash.com/photo-1555617766-c94804975da3?auto=format&fit=crop&w=800&q=80", shortDesc: "24 cores (8P + 16E) and 32 threads for heavy compiling and workstation tasks.", variants: ["Retail Box", "Tray Edition (-EGP 1,800)"], variantPrices: [0, -1800], specs: ["Cores / Threads: 24 Cores / 32 Threads", "Max Turbo: Up to 6.0 GHz", "Socket: LGA 1700 (DDR4 & DDR5)", "Cache: 36 MB Intel Smart Cache"] },
-  { id: "cpu-04", name: "Intel Core i7-14700K (20-Core)", brand: "Intel", category: "CPUs", price: 23450, oldPrice: 25200, rating: 4.8, reviews: 178, inStock: true, badge: "Creator Pick", image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80", shortDesc: "20-core hybrid processor balancing high single-core gaming and multi-threaded speed.", variants: ["Retail Box"], variantPrices: [0], specs: ["Cores / Threads: 20 Cores (8P + 12E) / 28 Threads", "Max Turbo: Up to 5.6 GHz", "Socket: LGA 1700", "Graphics: Intel UHD 770 Integrated"] },
-  { id: "cpu-05", name: "Intel Core i5-14400F (10-Core)", brand: "Intel", category: "CPUs", price: 8999, oldPrice: 10200, rating: 4.8, reviews: 340, inStock: true, badge: "Best Budget CPU", image: "https://images.unsplash.com/photo-1562976540-1502c2145186?auto=format&fit=crop&w=800&q=80", shortDesc: "Cool 65W 10-core processor with stock cooler included—great value in Egypt.", variants: ["Box (Includes Cooler)"], variantPrices: [0], specs: ["Cores / Threads: 10 Cores / 16 Threads", "Max Turbo: 4.7 GHz", "TDP: 65W Base Power", "Socket: LGA 1700"] },
-  { id: "cpu-06", name: "AMD Ryzen 5 7600 AM5 Processor", brand: "AMD", category: "CPUs", price: 10499, oldPrice: 11800, rating: 4.8, reviews: 264, inStock: true, badge: "AM5 Entry", image: "https://images.unsplash.com/photo-1587202372634-32705e3bf49c?auto=format&fit=crop&w=800&q=80", shortDesc: "6 Zen 4 cores up to 5.1 GHz with Wraith Stealth cooler and future AM5 upgrade path.", variants: ["Retail Box (Includes Cooler)"], variantPrices: [0], specs: ["Cores / Threads: 6 Cores / 12 Threads", "Boost Clock: Up to 5.1 GHz", "TDP: 65W", "Socket: AM5 (DDR5)"] },
+  // --- POWER & BATTERIES (6) ---
+  { id: "pwr-01", name: "Switching Power Supply 12VDC 10A (120W)", brand: "Switching PSU", category: "Power & Batteries", price: 275, oldPrice: 307, rating: 4.8, reviews: 196, inStock: true, badge: "Bench Favorite", image: "https://mostelectronic.com/wp-content/uploads/2022/08/S-120-12-430x345.jpg", shortDesc: "Metal-case 12V 10A (120W) switching supply for LED strips, CCTV and workshop projects.", variants: ["12V DC · 10A (120W)"], variantPrices: [0], specs: ["Output: 12V DC, 10A (120W)", "Input: 220V AC 50/60Hz", "Protection: overload, over-voltage, short-circuit", "Terminals: screw block + output trim pot"] },
+  { id: "pwr-02", name: "Switching Power Supply 5VDC 5A (25W)", brand: "Switching PSU", category: "Power & Batteries", price: 249, oldPrice: 285, rating: 4.7, reviews: 134, inStock: true, badge: "5V Regulated", image: "https://mostelectronic.com/wp-content/uploads/2022/08/S-50-5-430x372.jpg", shortDesc: "Metal-case 5V 5A (25W) switching supply for LED lighting, controllers and 5V electronics.", variants: ["5V DC · 5A (25W)"], variantPrices: [0], specs: ["Output: 5V DC, 5A (25W)", "Input: 220V AC", "Protection: overload, over-voltage, short-circuit", "Terminals: screw terminals + output trimmer"] },
+  { id: "pwr-03", name: "Adjustable DC Power Adapter (3–24VDC, 3A)", brand: "Adjustable DC", category: "Power & Batteries", price: 345, oldPrice: 415, rating: 4.7, reviews: 112, inStock: true, badge: "Adjustable 3–24V", image: "https://mostelectronic.com/wp-content/uploads/2026/12/Screenshot-2026-12-08-235802-430x402.png", shortDesc: "Adjustable 3–24V DC, up to 3A power adapter — a handy bench supply for testing circuits.", variants: ["3–24V DC · 3A Adjustable"], variantPrices: [0], specs: ["Output: 3–24V DC adjustable (up to 3A)", "Input: 220V AC mains", "Control: rotary voltage adjustment knob", "Output: DC barrel plug"] },
+  { id: "pwr-04", name: "TP4056 USB-C 1S 1A Lithium Charger Module with Protection", brand: "TP4056", category: "Power & Batteries", price: 22, oldPrice: 25, rating: 4.8, reviews: 284, inStock: true, badge: "USB-C Charger", image: "https://mostelectronic.com/wp-content/uploads/2024/01/61XgovG515L._SL1000_-600x600-1-430x430.webp", shortDesc: "USB-C 1S lithium charger module with protection circuits for 3.7V cells and small packs.", variants: ["TP4056 USB-C · 1S 1A w/ Protection"], variantPrices: [0], specs: ["Function: 1S Li-ion/LiPo charger with protection", "Input: USB Type-C 5V", "Charge current: 1A (set by onboard resistor)", "Protection: over-charge, over-discharge, short-circuit"] },
+  { id: "pwr-05", name: "18650 Li-ion Rechargeable Battery (3.7V, 2000mAh)", brand: "18650", category: "Power & Batteries", price: 85, oldPrice: 95, rating: 4.6, reviews: 231, inStock: true, badge: "Real Capacity", image: "https://mostelectronic.com/wp-content/uploads/2025/06/gle-18650-2000mah-3-point-7v-7-point-4wh-430x450.jpg", shortDesc: "New 18650 Li-ion cell with real 2000mAh capacity for power banks, flashlights and DIY packs.", variants: ["Single Cell (2000mAh)", "2-Pack (+EGP 85)"], variantPrices: [0, 85], specs: ["Cell: Li-ion 18650, 3.7V nominal", "Capacity: 2000mAh (real capacity)", "Format: rechargeable cylindrical cell", "Use: power banks, flashlights, DIY packs"] },
+  { id: "pwr-06", name: "3S BMS Lithium Battery Protection Module (12.6V, 20A)", brand: "BMS", category: "Power & Batteries", price: 60.5, oldPrice: 68, rating: 4.7, reviews: 147, inStock: true, badge: "3S Protection", image: "https://mostelectronic.com/wp-content/uploads/2023/11/bms-3s-20a-600x600-1-430x430.webp", shortDesc: "3S 12.6V 20A lithium protection module for building safe 3-cell battery packs.", variants: ["3S · 12.6V · 20A BMS"], variantPrices: [0], specs: ["Configuration: 3S (3 cells in series)", "Voltage: 12.6V full charge", "Current: up to 20A continuous (balanced)", "Protection: over-charge, over-discharge, short-circuit"] },
 
-  // --- MONITORS (6) ---
-  { id: "mon-01", name: "ASUS ROG Strix OLED 27\" QHD 240Hz", brand: "ASUS", category: "Monitors", price: 25499, oldPrice: 28999, rating: 4.9, reviews: 195, inStock: true, badge: "0.03ms OLED", image: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=800&q=80", shortDesc: "27-inch QHD (2560x1440) WOLED gaming monitor with 0.03ms response and custom heatsink.", variants: ["27\" QHD 240Hz", "27\" QHD 280Hz (+EGP 7,300)"], variantPrices: [0, 7300], specs: ["Panel: 27\" WOLED Anti-Glare (2560x1440)", "Refresh / Response: 240Hz / 0.03ms GTG", "Sync: G-SYNC Compatible & FreeSync Premium Pro", "Color: 99% DCI-P3 True 10-Bit"] },
-  { id: "mon-02", name: "ASUS TUF Gaming VG27AQML5F 27\" 320Hz", brand: "ASUS", category: "Monitors", price: 16999, oldPrice: 18999, rating: 4.8, reviews: 148, inStock: true, badge: "320Hz Fast IPS", image: "https://images.unsplash.com/photo-1585792180666-f7347c490ee2?auto=format&fit=crop&w=800&q=80", shortDesc: "27-inch QHD Fast IPS esports monitor with ELMB Sync and ergonomic stand.", variants: ["27\" QHD 320Hz"], variantPrices: [0], specs: ["Panel: 27\" Fast IPS (2560x1440)", "Refresh Rate: 320Hz Overclocked", "Response Time: 0.3ms Min", "Stand: Height, Tilt, Swivel, Pivot"] },
-  { id: "mon-03", name: "Samsung Odyssey G5 27\" QHD 180Hz IPS", brand: "Samsung", category: "Monitors", price: 10499, oldPrice: 11999, rating: 4.7, reviews: 276, inStock: true, badge: "2K Best Seller", image: "https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=800&q=80", shortDesc: "Sharp 2K QHD IPS display with 180Hz refresh rate, 1ms response, and HDR400.", variants: ["27\" QHD Flat IPS", "27\" QHD Curved VA (-EGP 1,600)"], variantPrices: [0, -1600], specs: ["Panel: 27\" QHD IPS (2560x1440)", "Refresh Rate: 180Hz | 1ms GTG", "Eye Saver: Flicker-Free + Low Blue Light", "HDR: VESA DisplayHDR 400"] },
-  { id: "mon-04", name: "AOC U27G4 27\" 4K Dual-Mode 160Hz/320Hz", brand: "AOC", category: "Monitors", price: 17700, oldPrice: 19499, rating: 4.8, reviews: 112, inStock: true, badge: "Dual Mode 4K", image: "https://images.unsplash.com/photo-1547119957-637f8679db1e?auto=format&fit=crop&w=800&q=80", shortDesc: "Switch between crisp 4K UHD at 160Hz for work and FHD 320Hz for competitive FPS.", variants: ["27\" Fast IPS Dual-Mode"], variantPrices: [0], specs: ["Resolution: 4K 160Hz / FHD 320Hz", "Panel: 27\" Fast IPS 1ms GTG", "Color: 100% sRGB, 95% DCI-P3", "Ports: 2x HDMI 2.1, 1x DP 1.4"] },
-  { id: "mon-05", name: "ASUS VA249HG 23.8\" FHD 120Hz Eye Care", brand: "ASUS", category: "Monitors", price: 5399, oldPrice: 6100, rating: 4.7, reviews: 330, inStock: true, badge: "Eye Comfort", image: "https://images.unsplash.com/photo-1527443154391-507e9dc6c5cc?auto=format&fit=crop&w=800&q=80", shortDesc: "TUV Flicker-Free & Low Blue Light 120Hz IPS monitor for comfortable study & coding.", variants: ["23.8\" FHD 120Hz"], variantPrices: [0], specs: ["Panel: 23.8\" IPS (1920x1080) 99% sRGB", "Refresh Rate: 120Hz SmoothMotion", "Eye Care: TUV Certified Low Blue Light", "Mount: VESA 100x100mm Compatible"] },
-  { id: "mon-06", name: "MSI PRO MP251 E2 24.5\" IPS 120Hz", brand: "MSI", category: "Monitors", price: 4399, oldPrice: 5100, rating: 4.6, reviews: 218, inStock: true, badge: "Office Value", image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80", shortDesc: "Frameless 120Hz productivity monitor with built-in speakers and EyesErgo protection.", variants: ["24.5\" FHD IPS Black"], variantPrices: [0], specs: ["Panel: 24.5\" IPS FHD (1920x1080)", "Refresh / Response: 120Hz / 1ms MPRT", "Audio: Built-in Dual 2W Speakers", "Ports: HDMI 2.0, DP 1.4a, D-Sub"] },
+  // --- DISPLAYS & LEDS (6) ---
+  { id: "dsp-01", name: "1602 Blue LCD I2C Module — 16×2 Character Display", brand: "1602 LCD", category: "Displays & LEDs", price: 143, oldPrice: 150, rating: 4.8, reviews: 203, inStock: true, badge: "I2C Ready", image: "https://mostelectronic.com/wp-content/uploads/2024/10/LCD1602-I2C-Blue-Backlight-600x600-1-430x430.webp", shortDesc: "16×2 character LCD with pre-soldered I2C backpack — only four wires to your microcontroller.", variants: ["16×2 Blue LCD + I2C Backpack (Soldered)"], variantPrices: [0], specs: ["Format: 16 characters × 2 rows", "Interface: I2C 4-pin (pre-soldered backpack)", "Backlight: blue with high-contrast characters", "Supply: 5V DC, onboard contrast potentiometer"] },
+  { id: "dsp-02", name: "0.96\" OLED I2C Display Module (4-Pin, 128×64)", brand: "SSD1306", category: "Displays & LEDs", price: 174.9, oldPrice: 187, rating: 4.8, reviews: 221, inStock: true, badge: "Crisp OLED", image: "https://mostelectronic.com/wp-content/uploads/2023/04/oled_0_96_4pin-430x430.jpg", shortDesc: "Compact 128×64 OLED with 4-pin I2C interface for crisp sensor readouts and menus.", variants: ["0.96\" OLED — 4-Pin I2C"], variantPrices: [0], specs: ["Size: 0.96-inch diagonal", "Resolution: 128×64 pixels", "Interface: 4-pin I2C (SSD1306)", "Supply: 3.3–5V DC"] },
+  { id: "dsp-03", name: "1.3\" OLED I2C Display Module (4-Pin, 128×64)", brand: "SH1106", category: "Displays & LEDs", price: 286, oldPrice: 317, rating: 4.8, reviews: 136, inStock: true, badge: "Bigger Screen", image: "https://mostelectronic.com/wp-content/uploads/2025/11/OLED-1.34pin-LCD-Display-Module-I2C-IIC-Communicate-430x430.webp", shortDesc: "Larger 128×64 OLED with 4-pin I2C interface — easy-to-read numbers on your project.", variants: ["1.3\" OLED — 4-Pin I2C"], variantPrices: [0], specs: ["Size: 1.3-inch diagonal", "Resolution: 128×64 pixels", "Interface: 4-pin I2C (SH1106 compatible)", "Supply: 3.3–5V DC"] },
+  { id: "dsp-04", name: "7-Segment Display 0.5\" (Single Digit, Common Cathode)", brand: "7-Segment", category: "Displays & LEDs", price: 4.95, oldPrice: 5.1, rating: 4.6, reviews: 178, inStock: true, badge: "Common Cathode", image: "https://mostelectronic.com/wp-content/uploads/2022/08/7-Segment1-1-430x323.jpg", shortDesc: "0.5-inch common-cathode 7-segment digit for counters, timers and numeric readouts.", variants: ["Single Digit", "5-Pack (+EGP 20)"], variantPrices: [0, 20], specs: ["Digit height: 0.5-inch, single digit", "Configuration: common cathode", "Segments: 7 + decimal point (8 pins)", "Use: counters, timers, numeric readouts"] },
+  { id: "dsp-05", name: "100-Piece 5mm Mixed Color LED Pack", brand: "LED Pack", category: "Displays & LEDs", price: 53.79, oldPrice: 57, rating: 4.7, reviews: 245, inStock: true, badge: "Bulk LEDs", image: "https://mostelectronic.com/wp-content/uploads/2023/04/LED2010020IN20BAG-430x430.jpg", shortDesc: "Bulk pack of 100 assorted 5mm LEDs in mixed colours for breadboards and indicator panels.", variants: ["100 pcs · 5mm Mixed Colours"], variantPrices: [0], specs: ["Package: 100 assorted 5mm LEDs", "Colours: mixed (red, green, blue, yellow, white)", "Lens: diffused / clear mix", "Use: indicators, breadboard circuits, displays"] },
+  { id: "dsp-06", name: "1.8\" TFT LCD Display Module (SPI, 128×160)", brand: "ST7735", category: "Displays & LEDs", price: 275, oldPrice: 300, rating: 4.7, reviews: 109, inStock: true, badge: "Colour SPI", image: "https://mostelectronic.com/wp-content/uploads/2026/06/Screenshot-2026-06-21-212730-430x428.png", shortDesc: "1.8-inch 128×160 colour TFT module with ST7735 SPI controller and microSD card slot.", variants: ["1.8\" 128×160 TFT (ST7735 · SPI)"], variantPrices: [0], specs: ["Size: 1.8-inch colour TFT LCD", "Resolution: 128×160 pixels", "Controller: ST7735, 4-wire SPI", "Extras: microSD card slot onboard"] },
 
-  // --- STORAGE & RAM (5) ---
-  { id: "sto-01", name: "Samsung 990 PRO NVMe M.2 SSD", brand: "Samsung", category: "Storage & RAM", price: 8999, oldPrice: 10200, rating: 4.9, reviews: 520, inStock: true, badge: "7,450 MB/s", image: "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=800&q=80", shortDesc: "Flagship PCIe 4.0 sequential speeds with smart thermal nickel-coated controller.", variants: ["1TB Standard", "2TB Standard (+EGP 4,500)", "2TB w/ Heatsink (+EGP 5,300)"], variantPrices: [0, 4500, 5300], specs: ["Read / Write: Up to 7,450 / 6,900 MB/s", "Interface: PCIe Gen 4.0 x4 NVMe 2.0", "Form Factor: M.2 2280", "Warranty: 5-Year Warranty"] },
-  { id: "sto-02", name: "Corsair Vengeance 32GB DDR5-6000 CL30", brand: "Corsair", category: "Storage & RAM", price: 14500, oldPrice: 16200, rating: 4.8, reviews: 344, inStock: true, badge: "CL30 Sweet Spot", image: "https://images.unsplash.com/photo-1562976540-1502c2145186?auto=format&fit=crop&w=800&q=80", shortDesc: "Low-profile aluminum heatspreader kit supporting both AMD EXPO and Intel XMP 3.0.", variants: ["32GB (2x16GB) Black", "64GB (2x32GB) Black (+EGP 12,500)"], variantPrices: [0, 12500], specs: ["Speed: 6000 MT/s (PC5-48000)", "Latency: Tight CL30-36-36-76 Timings", "Profiles: Dual AMD EXPO & Intel XMP 3.0", "Height: 35mm Low-Clearance Fit"] },
-  { id: "sto-03", name: "WD_BLACK SN850X 1TB Gaming NVMe", brand: "Western Digital", category: "Storage & RAM", price: 5499, oldPrice: 6200, rating: 4.8, reviews: 287, inStock: true, badge: "DirectStorage", image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80", shortDesc: "High-speed PCIe Gen 4 NVMe SSD built for instant game loads and PS5 expansion.", variants: ["1TB Drive", "2TB Drive (+EGP 3,900)"], variantPrices: [0, 3900], specs: ["Read / Write: Up to 7,300 / 6,300 MB/s", "Feature: Game Mode 2.0 Predictive Loading", "Form Factor: M.2 2280", "Warranty: 5-Year Warranty"] },
-  { id: "sto-04", name: "Crucial P3 Plus 1TB PCIe 4.0 NVMe SSD", brand: "Crucial", category: "Storage & RAM", price: 3899, oldPrice: 4400, rating: 4.7, reviews: 412, inStock: true, badge: "Best Value SSD", image: "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?auto=format&fit=crop&w=800&q=80", shortDesc: "Reliable Gen4 NVMe upgrade up to 5,000 MB/s for laptops and desktop PCs.", variants: ["1TB M.2 NVMe", "2TB M.2 NVMe (+EGP 3,200)"], variantPrices: [0, 3200], specs: ["Sequential Read: Up to 5,000 MB/s", "Interface: NVMe PCIe Gen 4.0 x4", "Compatibility: Backwards compatible with Gen3", "Warranty: 5-Year Limited"] },
-  { id: "sto-05", name: "Kingston FURY Beast 16GB DDR5-5600", brand: "Kingston", category: "Storage & RAM", price: 7250, oldPrice: 8100, rating: 4.7, reviews: 229, inStock: true, badge: "DDR5 Upgrade", image: "https://images.unsplash.com/photo-1562976540-1502c2145186?auto=format&fit=crop&w=800&q=80", shortDesc: "Single 16GB DDR5 module with on-die ECC stability and Plug N Play overclocking.", variants: ["16GB (1x16GB) 5600MT/s", "32GB (2x16GB) 5600MT/s (+EGP 6,400)"], variantPrices: [0, 6400], specs: ["Speed: 5600 MT/s CL36", "Profiles: Intel XMP 3.0 & AMD EXPO", "Reliability: On-Die ECC (ODECC)", "Warranty: Lifetime Kingston Warranty"] },
+  // --- COMPONENTS & ICS (6) ---
+  { id: "cmp-01", name: "NE555P Timer IC (DIP-8)", brand: "NE555", category: "Components & ICs", price: 4.13, oldPrice: 4.34, rating: 4.8, reviews: 264, inStock: true, badge: "Timer Classic", image: "https://mostelectronic.com/wp-content/uploads/2022/08/555-430x323.jpg", shortDesc: "Classic 555 timer IC in DIP-8 for astable, monostable and PWM timing circuits.", variants: ["Single IC (DIP-8)", "5-Pack (+EGP 16)"], variantPrices: [0, 16], specs: ["Function: precision timer (astable / monostable)", "Package: DIP-8 through-hole", "Supply: 4.5–16V DC", "Output: up to 200mA source/sink"] },
+  { id: "cmp-02", name: "74HC595 8-Bit Shift Register IC (DIP-16)", brand: "74HC", category: "Components & ICs", price: 11.99, oldPrice: 12.8, rating: 4.8, reviews: 152, inStock: true, badge: "Logic Essential", image: "https://mostelectronic.com/wp-content/uploads/2022/08/74HC-IC-16PIN_97ceb210-aaba-44d7-9a33-e94010ebab0f_1024x1024-430x430.jpg", shortDesc: "8-bit serial-in parallel-out shift register — expand outputs with just three MCU pins.", variants: ["Single IC (DIP-16)", "5-Pack (+EGP 48)"], variantPrices: [0, 48], specs: ["Function: 8-bit serial-in, parallel-out shift register", "Outputs: 8 latched + 3-state outputs", "Interface: SER, SRCLK, RCLK, OE, SRCLR", "Package: DIP-16, 2–6V CMOS"] },
+  { id: "cmp-03", name: "L293D Motor Driver IC (Original, DIP-16)", brand: "STMicroelectronics", category: "Components & ICs", price: 38.5, oldPrice: 40, rating: 4.8, reviews: 193, inStock: true, badge: "Original IC", image: "https://mostelectronic.com/wp-content/uploads/2022/08/DIP-16-430x430.jpg", shortDesc: "Original dual H-bridge motor driver IC in DIP-16, delivering up to 600mA per channel.", variants: ["Original L293D · DIP-16"], variantPrices: [0], specs: ["Driver: dual H-bridge, 4 half-H drivers", "Current: up to 600mA per channel", "Voltage: 4.5–36V motor supply", "Package: DIP-16 with built-in flyback diodes"] },
+  { id: "cmp-04", name: "CD4017 Decade Counter IC (DIP-16)", brand: "CD4017", category: "Components & ICs", price: 17.49, oldPrice: 18.11, rating: 4.7, reviews: 121, inStock: true, badge: "Johnson Counter", image: "https://mostelectronic.com/wp-content/uploads/2024/03/74HC-IC-16PIN_97ceb210-aaba-44d7-9a33-e94010ebab0f_1024x1024.webp", shortDesc: "Decade counter / 5-stage Johnson counter IC in DIP-16 for sequencers and LED chasers.", variants: ["CD4017 · DIP-16"], variantPrices: [0], specs: ["Function: decade counter / 5-stage Johnson counter", "Outputs: 10 decoded outputs", "Supply: 3–15V CMOS", "Package: DIP-16"] },
+  { id: "cmp-05", name: "LM358 Dual Operational Amplifier IC (DIP-8)", brand: "LM358", category: "Components & ICs", price: 7.59, oldPrice: 8.21, rating: 4.8, reviews: 167, inStock: true, badge: "Op-Amp Duo", image: "https://mostelectronic.com/wp-content/uploads/2022/08/ad620an-low-power-instrumentation-amplifier_89d2a9ea-5617-40a9-8aef-792cc1327e6c-430x430.jpg", shortDesc: "Dual low-power operational amplifier in DIP-8 for signal conditioning and sensor amplifiers.", variants: ["LM358N · DIP-8"], variantPrices: [0], specs: ["Channels: dual operational amplifier", "Supply: 3–32V single or ±1.5–16V split", "Features: low input bias current, internal compensation", "Package: DIP-8"] },
+  { id: "cmp-06", name: "1000µF 16V Electrolytic Capacitor", brand: "Electrolytic", category: "Components & ICs", price: 2.25, oldPrice: 2.58, rating: 4.7, reviews: 143, inStock: true, badge: "Filter Essential", image: "https://mostelectronic.com/wp-content/uploads/2022/08/Electrolytic-Capacitor-48-430x430.jpg", shortDesc: "Radial electrolytic capacitor for power filtering, bulk energy storage and ripple smoothing.", variants: ["Single Capacitor", "10-Pack (+EGP 20)"], variantPrices: [0, 20], specs: ["Capacitance: 1000µF ±20%", "Rated voltage: 16V DC", "Type: radial electrolytic, polarized", "Use: power-supply smoothing and bulk decoupling"] },
 
-  // --- PERIPHERALS (4) ---
-  { id: "per-01", name: "Keychron Q1 Pro Wireless Mechanical", brand: "Keychron", category: "Peripherals", price: 10499, oldPrice: 11500, rating: 4.9, reviews: 230, inStock: true, badge: "CNC Aluminum", image: "https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=800&q=80", shortDesc: "75% gasket-mounted aluminum keyboard with QMK/VIA custom keys and PBT keycaps.", variants: ["Carbon Black / Banana Switches", "Shell White / Red Linear"], variantPrices: [0, 0], specs: ["Body: Full 6063 CNC Machined Aluminum", "Connectivity: Bluetooth 5.1 (3 Devices) + USB-C", "Hot-Swappable: 3-pin & 5-pin Mechanical Switches", "OS: Instant macOS & Windows Toggle"] },
-  { id: "per-02", name: "Logitech G PRO X Superlight 2 Mouse", brand: "Logitech", category: "Peripherals", price: 7999, oldPrice: 8800, rating: 4.9, reviews: 312, inStock: true, badge: "60g Esports", image: "https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=800&q=80", shortDesc: "Ultra-light 60g wireless gaming mouse with HERO 2 44K sensor and 95-hr battery.", variants: ["Matte Black", "Pure White", "Magenta"], variantPrices: [0, 0, 0], specs: ["Weight: 60g with Zero-Additive PTFE Feet", "Sensor: HERO 2 (Up to 44,000 DPI, 8kHz Polling)", "Battery: Up to 95 Hours via USB-C", "Switches: LIGHTFORCE Hybrid Optical-Mechanical"] },
-  { id: "per-03", name: "HyperX Cloud III Wireless Headset", brand: "HyperX", category: "Peripherals", price: 7499, oldPrice: 8900, rating: 4.8, reviews: 184, inStock: true, badge: "120-Hr Battery", image: "https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?auto=format&fit=crop&w=800&q=80", shortDesc: "Signature memory-foam comfort with angled 53mm drivers and 120 hours battery.", variants: ["Black / Aluminum", "Black / Crimson"], variantPrices: [0, 0], specs: ["Battery Life: Up to 120 Hours (2.4GHz)", "Drivers: Custom Angled 53mm Neodymium", "Microphone: Detachable 10mm Noise-Canceling", "Compatibility: PC, PS5, Mac via USB-C"] },
-  { id: "per-04", name: "Logitech MX Master 3S Ergonomic Mouse", brand: "Logitech", category: "Peripherals", price: 5699, oldPrice: 6300, rating: 4.9, reviews: 490, inStock: true, badge: "Productivity King", image: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=800&q=80", shortDesc: "Quiet clicks, MagSpeed electromagnetic scroll wheel, and 8K DPI track-on-glass.", variants: ["Graphite", "Pale Gray"], variantPrices: [0, 0], specs: ["Sensor: 8,000 DPI Works on Glass", "Scroll: MagSpeed 1,000 Lines/Sec Wheel", "Multi-Device: Pair up to 3 Computers", "Battery: 70 Days on Full USB-C Charge"] }
+  // --- TOOLS & PROTOTYPING (6) ---
+  { id: "tool-01", name: "KS-60R Soldering Iron (220V, 60W)", brand: "Goot-Style", category: "Tools & Prototyping", price: 95, oldPrice: 103, rating: 4.7, reviews: 176, inStock: true, badge: "Workshop Staple", image: "https://mostelectronic.com/wp-content/uploads/2024/09/Goat-iron-430x430.webp", shortDesc: "60W 220V pencil soldering iron (Goot-style KS-60R) for PCB work, wiring and repairs.", variants: ["KS-60R Soldering Iron (220V, 60W)"], variantPrices: [0], specs: ["Power: 60W, 220V AC", "Model: Goot-style KS-60R pencil iron", "Tip: replaceable", "Use: PCB soldering, wire tinning, repairs"] },
+  { id: "tool-02", name: "Soldering Starter Kit for Beginners", brand: "Soldering Kit", category: "Tools & Prototyping", price: 300.78, oldPrice: null, rating: 4.7, reviews: 98, inStock: true, badge: "Complete Kit", image: "https://mostelectronic.com/wp-content/uploads/2022/08/Screenshot-2026-03-25-011417-430x435.png", shortDesc: "Beginner soldering kit with iron, stand, solder and basic tools — start soldering right away.", variants: ["Beginner Soldering Starter Kit"], variantPrices: [0], specs: ["Includes: soldering iron + stand", "Includes: solder wire and basic tools", "Level: beginner / student labs", "Use: learning to solder through-hole electronics"] },
+  { id: "tool-03", name: "Solder Wire 25g (0.6mm, 70/30)", brand: "Singapore", category: "Tools & Prototyping", price: 71.5, oldPrice: 90, rating: 4.7, reviews: 154, inStock: true, badge: "Flux-Core 70/30", image: "https://mostelectronic.com/wp-content/uploads/2024/03/mgy1PUL9Wtj_p6WRCDVBhZg-1.webp", shortDesc: "25g spool of 0.6mm 70/30 flux-core solder wire for everyday electronics soldering.", variants: ["25g Spool · 0.6mm · 70/30"], variantPrices: [0], specs: ["Weight: 25g spool", "Diameter: 0.6mm", "Alloy: 70/30 with flux core", "Use: general electronics soldering"] },
+  { id: "tool-04", name: "830-Tie Point Breadboard (Split Power Rails)", brand: "MB-102", category: "Tools & Prototyping", price: 44, oldPrice: 53, rating: 4.8, reviews: 238, inStock: true, badge: "830 Tie Points", image: "https://mostelectronic.com/wp-content/uploads/2024/12/830-Tie-Point-Breadboard-MB-1022-2020x2020-1-430x430.jpg", shortDesc: "Full-size 830-point solderless breadboard with split power rails for Arduino and ESP32 circuits.", variants: ["Single Breadboard", "2-Pack (+EGP 44)"], variantPrices: [0, 44], specs: ["Tie points: 830 (63 rows × 10 + rails)", "Power rails: split positive/negative rails", "Mounting: self-adhesive backing", "Use: solderless prototyping with Arduino / ESP32"] },
+  { id: "tool-05", name: "Breadboard Jumper Wires Kit (140 pcs, U-Shape)", brand: "Jumper Wires", category: "Tools & Prototyping", price: 60.39, oldPrice: 60.92, rating: 4.7, reviews: 187, inStock: true, badge: "140-Piece Kit", image: "https://mostelectronic.com/wp-content/uploads/2022/08/U-Shape-Shield-Breadboard-Jumper-Wires-140pcs-430x503.jpg", shortDesc: "140 colour-coded U-shaped jumper wires for clean, reliable breadboard connections.", variants: ["140-Piece U-Shape Jumper Kit"], variantPrices: [0], specs: ["Quantity: 140 U-shaped breadboard jumpers", "Length: assorted (2mm–125mm)", "Connector: 0.1\" pitch, colour-coded", "Use: breadboard links with 830-point boards"] },
+  { id: "tool-06", name: "UNI-T UT33D+ Digital Multimeter", brand: "UNI-T", category: "Tools & Prototyping", price: 590, oldPrice: 600, rating: 4.8, reviews: 246, inStock: true, badge: "Trusted Meter", image: "https://mostelectronic.com/wp-content/uploads/2022/08/61nE1JiRShL._SL1500_-430x430.jpg", shortDesc: "UNI-T UT33D+ digital multimeter for voltage, current, resistance, diode and continuity tests.", variants: ["UNI-T UT33D+ Multimeter"], variantPrices: [0], specs: ["Display: 2000-count LCD", "Measurements: AC/DC V, DC A, resistance, diode, continuity", "Range: manual ranging with data hold", "Model: UNI-T UT33D+"] }
 ];
 
 const BASE_DATASET = [
@@ -90,6 +91,8 @@ const BASE_DATASET = [
 
   const state = {
     search: "",
+    suggestions: [],
+    suggestIdx: -1,
     category: "All",
     savedOnly: false,
     sort: "featured",
@@ -109,7 +112,7 @@ const BASE_DATASET = [
     dataset: loadSaved("voltcore_dataset", [...BASE_DATASET])
   };
 
-  const FREE_SHIPPING_THRESHOLD = 25000;
+  const FREE_SHIPPING_THRESHOLD = 1500;
   const STANDARD_SHIPPING_FEE = 120;
   const EXPRESS_SHIPPING_FEE = 250;
   const TAX_RATE = 0.14;
@@ -149,6 +152,9 @@ const BASE_DATASET = [
 
   const getProductById = (id) => PRODUCTS.find((p) => p.id === id);
   const getUnitPrice = (p, vIdx) => p.price + ((p.variantPrices && p.variantPrices[vIdx]) || 0);
+  const getDiscountPct = (p) => (p.oldPrice && p.oldPrice > p.price ? Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100) : 0);
+  const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const isTypingTarget = (el) => el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT" || el.isContentEditable);
 
   function calculateTotals() {
     const subtotal = state.cart.reduce((sum, item) => {
@@ -171,18 +177,172 @@ const BASE_DATASET = [
     const el = $("toast");
     el.textContent = msg;
     el.classList.remove("hidden");
+    // restart entrance animation
+    el.classList.remove("toast-show");
+    void el.offsetWidth;
+    el.classList.add("toast-show");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => el.classList.add("hidden"), 2500);
+  }
+
+  // --- Dialog / focus helpers ---
+  const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  let lastFocusedEl = null;
+
+  function syncBodyLock() {
+    const anyOpen = ["productModal", "consentModal", "dashboardModal"].some((id) => !$(id).classList.contains("hidden"))
+      || !$("cartDrawer").classList.contains("hidden");
+    document.body.classList.toggle("modal-open", anyOpen);
+  }
+
+  function openDialog(id, focusEl) {
+    lastFocusedEl = document.activeElement && document.activeElement !== document.body ? document.activeElement : null;
+    $(id).classList.remove("hidden");
+    syncBodyLock();
+    const target = focusEl || $(id).querySelector(FOCUSABLE);
+    if (target) requestAnimationFrame(() => { try { target.focus({ preventScroll: true }); } catch (_) {} });
+  }
+
+  function closeDialog(id) {
+    const el = $(id);
+    if (el.classList.contains("hidden")) return;
+    el.classList.add("hidden");
+    syncBodyLock();
+    if (lastFocusedEl && document.contains(lastFocusedEl) && lastFocusedEl.offsetParent !== null) {
+      try { lastFocusedEl.focus({ preventScroll: true }); } catch (_) {}
+    }
+    lastFocusedEl = null;
+  }
+
+  // --- Hero featured bench pick ---
+  function renderHeroFeatured() {
+    const p = PRODUCTS.find((x) => x.id === "dev-01") || PRODUCTS[0];
+    if (!p) return;
+    const pct = getDiscountPct(p);
+    const fallback = makeFallbackSvg(p.category, p.name);
+    $("heroFeatured").innerHTML = `
+      <div class="bench-card">
+        <div class="bench-top">
+          <span class="bench-eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Bench pick &middot; In stock</span>
+          ${pct ? `<span class="bench-save">Save ${pct}%</span>` : ""}
+        </div>
+        <button type="button" class="bench-img-btn" data-bench-open aria-label="View specs for ${escapeHtml(p.name)}">
+          <img src="${p.image}" alt="${escapeHtml(p.name)}" loading="eager" decoding="async" onerror="this.onerror=null;this.src='${fallback}';" />
+        </button>
+        <div class="bench-body">
+          <span class="bench-cat">${escapeHtml(p.brand)} &middot; ${escapeHtml(p.category)}</span>
+          <h2 class="bench-name">${escapeHtml(p.name)}</h2>
+          <div class="bench-rating">
+            <span class="rating-stars"><svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg> ${p.rating}</span>
+            <span class="bench-reviews">(${p.reviews} reviews)</span>
+            <span class="bench-stock"><span class="stock-dot" aria-hidden="true"></span> In stock</span>
+          </div>
+          <p class="bench-desc">${escapeHtml(p.shortDesc)}</p>
+          <div class="bench-price-row">
+            <span class="bench-price">${formatEGP(p.price)}</span>
+            ${p.oldPrice ? `<span class="old-price">${formatEGP(p.oldPrice)}</span>` : ""}
+            ${p.variants.length > 1 ? `<span class="bench-variants">${p.variants.length} cable options</span>` : ""}
+          </div>
+          <div class="bench-actions">
+            <button type="button" class="btn btn-primary" data-bench-add><svg class="icon" aria-hidden="true"><use href="#icon-cart"></use></svg> Add to cart</button>
+            <button type="button" class="btn btn-secondary" data-bench-open>View specs</button>
+          </div>
+          <p class="bench-foot"><svg class="icon" aria-hidden="true"><use href="#icon-truck"></use></svg> Ships from Abbassia, Cairo &middot; 14-day returns</p>
+        </div>
+      </div>`;
+    $("heroFeatured").querySelectorAll("[data-bench-open]").forEach((b) => {
+      b.addEventListener("click", () => openProductModal(p.id));
+    });
+    const addBtn = $("heroFeatured").querySelector("[data-bench-add]");
+    if (addBtn) addBtn.addEventListener("click", () => { addToCart(p.id, 0, 1); openCartDrawer(); });
+  }
+
+  // --- Search suggestions ---
+  function closeSearchSuggestions() {
+    const wrap = $("searchSuggestions");
+    if (!wrap || wrap.classList.contains("hidden")) return;
+    wrap.classList.add("hidden");
+    wrap.innerHTML = "";
+    $("searchInput").setAttribute("aria-expanded", "false");
+    state.suggestions = [];
+    state.suggestIdx = -1;
+  }
+
+  function renderSearchSuggestions() {
+    const wrap = $("searchSuggestions");
+    const q = state.search.trim().toLowerCase();
+    if (q.length < 2) { closeSearchSuggestions(); return; }
+    const scored = PRODUCTS
+      .filter((p) => p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.shortDesc.toLowerCase().includes(q))
+      .map((p) => {
+        const name = p.name.toLowerCase();
+        let score = 3;
+        if (name.startsWith(q)) score = 0;
+        else if (p.brand.toLowerCase().startsWith(q)) score = 1;
+        else if (name.includes(q)) score = 2;
+        return { p, score };
+      })
+      .sort((a, b) => a.score - b.score || b.p.rating - a.p.rating)
+      .slice(0, 5)
+      .map((x) => x.p);
+
+    state.suggestions = scored.map((p) => p.id);
+    state.suggestIdx = -1;
+    if (!scored.length) {
+      wrap.innerHTML = `<div class="suggestion-empty">No parts match &ldquo;<strong>${escapeHtml(state.search.trim())}</strong>&rdquo;</div>`;
+    } else {
+      wrap.innerHTML = scored.map((p, i) => {
+        const fallback = makeFallbackSvg(p.category, p.name);
+        return `<button type="button" class="suggestion-item" role="option" id="suggestion-${i}" data-suggest-id="${p.id}" aria-selected="false">
+          <span class="suggestion-thumb"><img src="${p.image}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${fallback}';" /></span>
+          <span class="suggestion-text">
+            <span class="suggestion-name">${escapeHtml(p.name)}</span>
+            <span class="suggestion-meta">${escapeHtml(p.brand)} &middot; ${escapeHtml(p.category)}</span>
+          </span>
+          <span class="suggestion-price">${formatEGP(p.price)}</span>
+        </button>`;
+      }).join("");
+    }
+    wrap.classList.remove("hidden");
+    $("searchInput").setAttribute("aria-expanded", "true");
+    wrap.querySelectorAll("[data-suggest-id]").forEach((btn) => {
+      btn.addEventListener("click", () => selectSearchSuggestion(btn.dataset.suggestId));
+    });
+  }
+
+  function highlightSuggestion() {
+    const wrap = $("searchSuggestions");
+    wrap.querySelectorAll(".suggestion-item").forEach((btn, i) => {
+      const active = i === state.suggestIdx;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", String(active));
+      if (active) {
+        $("searchInput").setAttribute("aria-activedescendant", btn.id);
+        btn.scrollIntoView({ block: "nearest" });
+      }
+    });
+    if (state.suggestIdx < 0) $("searchInput").removeAttribute("aria-activedescendant");
+  }
+
+  function selectSearchSuggestion(id) {
+    if (!id || !getProductById(id)) return;
+    $("searchInput").removeAttribute("aria-activedescendant");
+    closeSearchSuggestions();
+    openProductModal(id);
   }
 
   // --- Product Discovery ---
   function initCategories() {
     const cats = ["All", ...new Set(PRODUCTS.map((p) => p.category))];
+    const countMap = PRODUCTS.reduce((acc, p) => { acc[p.category] = (acc[p.category] || 0) + 1; return acc; }, {});
     const container = $("categoryPills");
-    container.innerHTML = cats.map((cat) => `
-      <button type="button" class="category-pill ${!state.savedOnly && cat === state.category ? "active" : ""}" data-category="${cat}" role="tab">
-        ${cat}
-      </button>`).join("");
+    container.innerHTML = cats.map((cat) => {
+      const isActive = !state.savedOnly && cat === state.category;
+      const count = cat === "All" ? PRODUCTS.length : (countMap[cat] || 0);
+      return `<button type="button" class="category-pill ${isActive ? "active" : ""}" data-category="${cat}" role="tab" aria-selected="${isActive}">
+        <span>${cat}</span><span class="pill-count">${count}</span>
+      </button>`;
+    }).join("");
     container.querySelectorAll(".category-pill").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.savedOnly = false;
@@ -190,6 +350,32 @@ const BASE_DATASET = [
         state.category = btn.dataset.category;
         initCategories();
         renderProducts();
+      });
+    });
+  }
+
+  function initFooterCategories() {
+    const host = $("footerCategories");
+    if (!host) return;
+    const cats = [...new Set(PRODUCTS.map((p) => p.category))];
+    host.innerHTML = cats.map((cat) => {
+      const count = PRODUCTS.filter((p) => p.category === cat).length;
+      return `<li><button type="button" class="footer-link" data-footer-cat="${cat}">${cat} <span class="footer-count">${count}</span></button></li>`;
+    }).join("");
+    host.querySelectorAll("[data-footer-cat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        ensureStorefront();
+        state.savedOnly = false;
+        $("navSavedBtn").classList.remove("active");
+        state.category = btn.dataset.footerCat;
+        state.search = "";
+        $("searchInput").value = "";
+        $("clearSearchBtn").classList.add("hidden");
+        $("searchKbd").classList.remove("hidden");
+        closeSearchSuggestions();
+        initCategories();
+        renderProducts();
+        $("catalogSection").scrollIntoView({ behavior: "smooth" });
       });
     });
   }
@@ -221,6 +407,19 @@ const BASE_DATASET = [
     if (list.length === 0) {
       grid.innerHTML = "";
       empty.classList.remove("hidden");
+      if (state.savedOnly && state.wishlist.length === 0) {
+        $("emptyTitle").textContent = "No saved parts yet";
+        $("emptyText").textContent = "Tap the heart on any product to keep it here for your next build.";
+        $("emptyResetBtn").textContent = "Browse all products";
+      } else if (state.search.trim() !== "") {
+        $("emptyTitle").textContent = `No parts matched “${state.search.trim()}”`;
+        $("emptyText").textContent = "Check the spelling or try a broader term like Arduino, sensor, motor, or relay.";
+        $("emptyResetBtn").textContent = "Clear search & filters";
+      } else {
+        $("emptyTitle").textContent = "No matching electronics found";
+        $("emptyText").textContent = "Try adjusting the active category or the in-stock filter.";
+        $("emptyResetBtn").textContent = "Show all 44 products";
+      }
       return;
     }
     empty.classList.add("hidden");
@@ -228,21 +427,25 @@ const BASE_DATASET = [
     grid.innerHTML = list.map((p) => {
       const fallback = makeFallbackSvg(p.category, p.name);
       const isSaved = state.wishlist.includes(p.id);
+      const pct = getDiscountPct(p);
+      const multiVariant = p.variants && p.variants.length > 1;
       return `
       <article class="product-card">
         <div class="product-img-wrap" data-open-id="${p.id}">
-          <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.onerror=null;this.src='${fallback}';" />
-          ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ""}
-          <button type="button" class="wishlist-btn ${isSaved ? "saved" : ""}" data-wish-id="${p.id}" aria-label="Save ${p.name}">${isSaved ? "&#9829;" : "&#9825;"}</button>
+          <img src="${p.image}" alt="${escapeHtml(p.name)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${fallback}';" />
+          ${p.badge ? `<span class="product-badge">${escapeHtml(p.badge)}</span>` : ""}
+          ${pct ? `<span class="discount-tag" aria-label="${pct}% off">-${pct}%</span>` : ""}
+          <button type="button" class="wishlist-btn ${isSaved ? "saved" : ""}" data-wish-id="${p.id}" aria-label="${isSaved ? "Remove" : "Save"} ${escapeHtml(p.name)} ${isSaved ? "from" : "to"} saved items" aria-pressed="${isSaved}">${isSaved ? '<svg class="icon" aria-hidden="true"><use href="#icon-heart-filled"></use></svg>' : '<svg class="icon" aria-hidden="true"><use href="#icon-heart"></use></svg>'}</button>
           ${!p.inStock ? `<span class="out-stock-tag">Out of Stock</span>` : ""}
         </div>
         <div class="product-body">
           <div class="product-meta">
-            <span class="product-cat">${p.brand} &bull; ${p.category}</span>
-            <span class="rating-stars">&#9733; ${p.rating} (${p.reviews})</span>
+            <span class="product-cat" title="${escapeHtml(p.brand)} — ${escapeHtml(p.category)}">${escapeHtml(p.brand)} <span class="cat-divider">/</span> <span class="product-cat-name">${escapeHtml(p.category)}</span></span>
+            <span class="rating-stars" aria-label="Rated ${p.rating} out of 5 from ${p.reviews} reviews"><svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg> ${p.rating} <span class="review-count">(${p.reviews})</span></span>
           </div>
-          <h2 class="product-title" data-open-id="${p.id}">${p.name}</h2>
-          <p class="product-desc">${p.shortDesc}</p>
+          <h3 class="product-title" data-open-id="${p.id}">${escapeHtml(p.name)}</h3>
+          <p class="product-desc">${escapeHtml(p.shortDesc)}</p>
+          ${multiVariant ? `<span class="card-options-hint">${p.variants.length} configurations available</span>` : ""}
           <div class="product-footer">
             <div class="price-wrap">
               <span class="product-price">${formatEGP(p.price)}</span>
@@ -250,7 +453,7 @@ const BASE_DATASET = [
             </div>
             <div class="card-actions">
               <button type="button" class="btn btn-secondary btn-sm" data-open-id="${p.id}">Specs</button>
-              <button type="button" class="btn btn-primary btn-sm" data-add-id="${p.id}" ${!p.inStock ? "disabled" : ""}>${p.inStock ? "+ Add" : "Sold Out"}</button>
+              <button type="button" class="btn btn-primary btn-sm" data-add-id="${p.id}" aria-label="Add ${escapeHtml(p.name)} to cart" ${!p.inStock ? "disabled" : ""}>${p.inStock ? '<svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg> Add' : "Sold Out"}</button>
             </div>
           </div>
         </div>
@@ -272,13 +475,25 @@ const BASE_DATASET = [
       showToast("Removed from Saved");
     } else {
       state.wishlist.push(id);
-      showToast("Saved to Wishlist");
+      showToast("Saved to your build list");
     }
     saveLocal("voltcore_wishlist", state.wishlist);
+    if (state.activeModalProduct && state.activeModalProduct.id === id) syncModalWishBtn();
     renderProducts();
   }
 
   // --- Product Modal ---
+  function syncModalWishBtn() {
+    const p = state.activeModalProduct;
+    if (!p) return;
+    const saved = state.wishlist.includes(p.id);
+    const btn = $("modalWishBtn");
+    btn.classList.toggle("saved", saved);
+    btn.setAttribute("aria-pressed", String(saved));
+    btn.setAttribute("aria-label", saved ? "Remove from saved items" : "Save to saved items");
+    btn.innerHTML = `<svg class="icon" aria-hidden="true"><use href="#icon-${saved ? "heart-filled" : "heart"}"></use></svg><span>${saved ? "Saved" : "Save"}</span>`;
+  }
+
   function openProductModal(id) {
     const p = getProductById(id);
     if (!p) return;
@@ -287,29 +502,38 @@ const BASE_DATASET = [
     state.activeModalQty = 1;
 
     $("modalImg").src = p.image;
+    $("modalImg").alt = p.name;
     $("modalImg").onerror = () => { $("modalImg").src = makeFallbackSvg(p.category, p.name); };
-    $("modalBadge").textContent = p.badge || p.category;
+    $("modalBadge").textContent = p.badge || "";
     $("modalCategory").textContent = `${p.brand} • ${p.category}`;
     $("modalTitle").textContent = p.name;
-    $("modalRating").textContent = `★ ${p.rating} (${p.reviews} verified reviews)`;
+    $("modalRating").innerHTML = `<svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg> ${p.rating} <span class="review-count">(${p.reviews} verified reviews)</span>`;
     const stockEl = $("modalStock");
     stockEl.textContent = p.inStock ? "In Stock — Ships from Cairo" : "Currently Out of Stock";
     stockEl.classList.toggle("out", !p.inStock);
     $("modalDesc").textContent = p.shortDesc;
-    $("modalSpecs").innerHTML = p.specs.map((s) => `<li>${s}</li>`).join("");
+    $("modalSpecs").innerHTML = p.specs.map((s) => {
+      const idx = s.indexOf(":");
+      if (idx > 0 && idx < 32) {
+        return `<li><span class="spec-key">${escapeHtml(s.slice(0, idx))}</span><span class="spec-val">${escapeHtml(s.slice(idx + 1).trim())}</span></li>`;
+      }
+      return `<li><span class="spec-val">${escapeHtml(s)}</span></li>`;
+    }).join("");
     $("modalQtyValue").textContent = "1";
+    $("modalQtyMinus").disabled = true;
+    $("modalQtyPlus").disabled = !p.inStock;
     $("modalAddToCartBtn").disabled = !p.inStock;
-    $("modalAddToCartBtn").textContent = p.inStock ? "Add to Cart" : "Out of Stock";
+    syncModalWishBtn();
 
     renderModalVariants();
     updateModalPrice();
-    $("productModal").classList.remove("hidden");
+    openDialog("productModal");
   }
 
   function renderModalVariants() {
     const p = state.activeModalProduct;
     $("modalVariants").innerHTML = p.variants.map((v, i) => `
-      <button type="button" class="variant-btn ${i === state.activeModalVariant ? "active" : ""}" data-vidx="${i}">${v}</button>
+      <button type="button" class="variant-btn ${i === state.activeModalVariant ? "active" : ""}" data-vidx="${i}" aria-pressed="${i === state.activeModalVariant}">${escapeHtml(v)}</button>
     `).join("");
     $("modalVariants").querySelectorAll(".variant-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -322,8 +546,22 @@ const BASE_DATASET = [
 
   function updateModalPrice() {
     const p = state.activeModalProduct;
-    $("modalPrice").textContent = formatEGP(getUnitPrice(p, state.activeModalVariant));
+    if (!p) return;
+    const unit = getUnitPrice(p, state.activeModalVariant);
+    $("modalPrice").textContent = formatEGP(unit);
     $("modalOldPrice").textContent = p.oldPrice ? formatEGP(p.oldPrice) : "";
+    const savePct = p.oldPrice && p.oldPrice > unit ? Math.round(((p.oldPrice - unit) / p.oldPrice) * 100) : 0;
+    const saveEl = $("modalSaveBadge");
+    saveEl.textContent = savePct ? `Save ${savePct}%` : "";
+    saveEl.classList.toggle("hidden", !savePct);
+    const addBtn = $("modalAddToCartBtn");
+    if (p.inStock) {
+      addBtn.innerHTML = `<svg class="icon" aria-hidden="true"><use href="#icon-cart"></use></svg> Add to Cart <span id="modalLineTotal">${formatEGP(unit * state.activeModalQty)}</span>`;
+    } else {
+      addBtn.textContent = "Out of Stock";
+    }
+    $("modalQtyMinus").disabled = state.activeModalQty <= 1;
+    $("modalQtyPlus").disabled = !p.inStock || state.activeModalQty >= 99;
   }
 
   // --- Cart ---
@@ -338,6 +576,12 @@ const BASE_DATASET = [
   }
 
   function updateCartUI() {
+    if (state.cart.length === 0 && state.promoApplied) {
+      state.promoApplied = false;
+      $("promoInput").value = "";
+      $("promoFeedback").textContent = "";
+      $("promoFeedback").className = "promo-feedback";
+    }
     const totalItems = state.cart.reduce((s, i) => s + i.qty, 0);
     $("cartBadge").textContent = totalItems;
     $("drawerItemCount").textContent = totalItems;
@@ -345,41 +589,70 @@ const BASE_DATASET = [
     const totals = calculateTotals();
     const pct = Math.min(100, Math.round((totals.discountedSubtotal / FREE_SHIPPING_THRESHOLD) * 100));
     const rem = Math.max(0, FREE_SHIPPING_THRESHOLD - totals.discountedSubtotal);
-    $("freeShippingBar").innerHTML = state.cart.length === 0
-      ? `Free insured shipping across Egypt on orders over <strong>${formatEGP(FREE_SHIPPING_THRESHOLD)}</strong>`
-      : (rem === 0
-        ? `&#127881; You unlocked <strong>FREE Standard Shipping</strong> across Egypt!`
-        : `Add <strong>${formatEGP(rem)}</strong> more for <strong>FREE Standard Shipping</strong>
-           <div class="shipping-progress-track"><div class="shipping-progress-fill" style="width:${pct}%"></div></div>`);
+    const shipBar = $("freeShippingBar");
+    shipBar.classList.toggle("unlocked", state.cart.length > 0 && rem === 0);
+    if (state.cart.length === 0) {
+      shipBar.innerHTML = `<div class="free-ship-row"><span><svg class="icon" aria-hidden="true"><use href="#icon-truck"></use></svg> Free insured shipping across Egypt on orders over <strong>${formatEGP(FREE_SHIPPING_THRESHOLD)}</strong></span></div>`;
+    } else if (rem === 0) {
+      shipBar.innerHTML = `
+        <div class="free-ship-row">
+          <span><svg class="icon" aria-hidden="true"><use href="#icon-check-circle"></use></svg> You unlocked <strong>FREE Standard Shipping</strong> across Egypt!</span>
+          <span class="free-ship-pct">100%</span>
+        </div>
+        <div class="shipping-progress-track"><div class="shipping-progress-fill" style="width:100%"></div></div>`;
+    } else {
+      shipBar.innerHTML = `
+        <div class="free-ship-row">
+          <span><svg class="icon" aria-hidden="true"><use href="#icon-truck"></use></svg> Add <strong>${formatEGP(rem)}</strong> more for <strong>FREE Standard Shipping</strong></span>
+          <span class="free-ship-pct">${pct}%</span>
+        </div>
+        <div class="shipping-progress-track"><div class="shipping-progress-fill" style="width:${pct}%"></div></div>`;
+    }
 
     const container = $("cartItemsContainer");
     const footer = $("cartFooter");
     if (state.cart.length === 0) {
-      container.innerHTML = `<p class="modal-desc" style="text-align:center;margin-top:40px;">Your cart is empty. Add hardware from the catalog to begin.</p>`;
+      container.innerHTML = `
+        <div class="cart-empty">
+          <div class="empty-icon" aria-hidden="true"><svg class="icon"><use href="#icon-chip"></use></svg></div>
+          <h3>Your cart is empty</h3>
+          <p>Add components or boards from the catalog to begin.</p>
+          <button type="button" class="btn btn-secondary" data-browse-catalog><svg class="icon" aria-hidden="true"><use href="#icon-arrow-left"></use></svg> Browse the catalog</button>
+        </div>`;
       footer.classList.add("hidden");
+      const browseBtn = container.querySelector("[data-browse-catalog]");
+      if (browseBtn) browseBtn.addEventListener("click", () => {
+        closeCartDrawer();
+        ensureStorefront();
+        $("catalogSection").scrollIntoView({ behavior: "smooth" });
+      });
       return;
     }
 
     footer.classList.remove("hidden");
     container.innerHTML = state.cart.map((item, idx) => {
       const p = getProductById(item.productId);
-      const linePrice = getUnitPrice(p, item.variantIndex) * item.qty;
+      const unit = getUnitPrice(p, item.variantIndex);
+      const linePrice = unit * item.qty;
+      const fallback = makeFallbackSvg(p.category, p.name);
       return `
       <div class="cart-item-card">
-        <img src="${p.image}" alt="${p.name}" onerror="this.onerror=null;this.src='${makeFallbackSvg(p.category, p.name)}';" />
+        <div class="cart-item-thumb">
+          <img src="${p.image}" alt="${escapeHtml(p.name)}" onerror="this.onerror=null;this.src='${fallback}';" />
+        </div>
         <div class="cart-item-info">
           <div class="cart-item-top">
-            <span>${p.name}</span>
-            <button type="button" class="link-btn" data-rem="${idx}">&times;</button>
+            <span class="cart-item-name">${escapeHtml(p.name)}</span>
+            <button type="button" class="cart-remove-btn" data-rem="${idx}" aria-label="Remove ${escapeHtml(p.name)} from cart"><svg class="icon" aria-hidden="true"><use href="#icon-trash"></use></svg></button>
           </div>
-          <div class="cart-item-variant">${p.variants[item.variantIndex] || ""}</div>
+          <div class="cart-item-variant">${escapeHtml(p.variants[item.variantIndex] || "")} &middot; ${formatEGP(unit)} each</div>
           <div class="cart-item-bottom">
             <div class="qty-control">
-              <button type="button" class="qty-btn" data-dec="${idx}">&minus;</button>
+              <button type="button" class="qty-btn" data-dec="${idx}" aria-label="Decrease quantity of ${escapeHtml(p.name)}"><svg class="icon" aria-hidden="true"><use href="#icon-minus"></use></svg></button>
               <span class="qty-val">${item.qty}</span>
-              <button type="button" class="qty-btn" data-inc="${idx}">+</button>
+              <button type="button" class="qty-btn" data-inc="${idx}" aria-label="Increase quantity of ${escapeHtml(p.name)}"><svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg></button>
             </div>
-            <strong>${formatEGP(linePrice)}</strong>
+            <strong class="cart-line-price">${formatEGP(linePrice)}</strong>
           </div>
         </div>
       </div>`;
@@ -391,19 +664,49 @@ const BASE_DATASET = [
       if (state.cart[i].qty > 1) state.cart[i].qty -= 1; else state.cart.splice(i, 1);
       updateCartUI();
     }));
-    container.querySelectorAll("[data-inc]").forEach((b) => b.addEventListener("click", () => { state.cart[Number(b.dataset.inc)].qty += 1; updateCartUI(); }));
+    container.querySelectorAll("[data-inc]").forEach((b) => b.addEventListener("click", () => {
+      const i = Number(b.dataset.inc);
+      if (state.cart[i].qty < 99) state.cart[i].qty += 1;
+      updateCartUI();
+    }));
 
     $("cartSubtotal").textContent = formatEGP(totals.subtotal);
     $("cartDiscountRow").classList.toggle("hidden", !state.promoApplied);
     $("cartDiscount").textContent = `-${formatEGP(totals.discount)}`;
     $("cartShipping").textContent = totals.shipping === 0 ? "Free" : formatEGP(totals.shipping);
-    $("cartTotal").textContent = formatEGP(totals.discountedSubtotal + totals.shipping);
+    $("cartTax").textContent = formatEGP(totals.tax);
+    $("cartTotal").textContent = formatEGP(totals.total);
+    $("promoSave10Btn").classList.toggle("hidden", state.promoApplied);
   }
 
-  function openCartDrawer() { $("cartOverlay").classList.remove("hidden"); $("cartDrawer").classList.remove("hidden"); }
-  function closeCartDrawer() { $("cartOverlay").classList.add("hidden"); $("cartDrawer").classList.add("hidden"); }
+  function applyPromoCode(raw) {
+    const code = String(raw || "").trim().toUpperCase();
+    const ok = code === "SAVE10";
+    state.promoApplied = ok;
+    $("promoInput").value = code;
+    $("promoFeedback").textContent = ok ? "SAVE10 applied — 10% off your parts!" : "Invalid code. Try SAVE10.";
+    $("promoFeedback").classList.remove("promo-ok", "promo-bad");
+    $("promoFeedback").classList.add(ok ? "promo-ok" : "promo-bad");
+    $("promoSave10Btn").classList.toggle("hidden", ok);
+    updateCartUI();
+  }
+
+  function openCartDrawer() {
+    $("cartOverlay").classList.remove("hidden");
+    openDialog("cartDrawer");
+  }
+  function closeCartDrawer() {
+    if ($("cartDrawer").classList.contains("hidden")) return;
+    $("cartOverlay").classList.add("hidden");
+    closeDialog("cartDrawer");
+  }
 
   // --- Checkout (Supports Design A 3-Step, Design B One-Page, Design C Redesign) ---
+  function ensureStorefront() {
+    $("checkoutView").classList.add("hidden");
+    $("storefrontView").classList.remove("hidden");
+  }
+
   function openCheckout() {
     closeCartDrawer();
     $("storefrontView").classList.add("hidden");
@@ -414,9 +717,27 @@ const BASE_DATASET = [
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  function syncCheckoutRadios() {
+    document.querySelectorAll('input[name="shippingMethod"], input[name="opShippingMethod"]').forEach((r) => {
+      const on = r.value === state.shippingMethod;
+      r.checked = on;
+      const card = r.closest(".radio-card");
+      if (card) card.classList.toggle("selected", on);
+    });
+    document.querySelectorAll('input[name="paymentMethod"], input[name="opPaymentMethod"]').forEach((r) => {
+      const on = r.value === state.paymentMethod;
+      r.checked = on;
+      const card = r.closest(".radio-card");
+      if (card) card.classList.toggle("selected", on);
+    });
+    $("cardFieldsBox").classList.toggle("hidden", state.paymentMethod !== "card");
+    $("opCardBox").classList.toggle("hidden", state.paymentMethod !== "card");
+  }
+
   function renderCheckoutMode() {
     const v = state.checkoutVariant;
     const isOnePage = v === "B" || v === "C";
+    syncCheckoutRadios();
     $("checkoutStepper").classList.toggle("hidden", isOnePage);
     $("step1Form").classList.toggle("hidden", isOnePage || state.checkoutStep !== 1);
     $("step2Form").classList.toggle("hidden", isOnePage || state.checkoutStep !== 2);
@@ -437,10 +758,37 @@ const BASE_DATASET = [
     if (!isOnePage) {
       $("checkoutStepper").querySelectorAll(".step").forEach((el) => {
         const s = Number(el.dataset.step);
-        el.classList.toggle("active", s === state.checkoutStep);
-        el.classList.toggle("completed", s < state.checkoutStep);
+        const completed = s < state.checkoutStep;
+        const active = s === state.checkoutStep;
+        el.classList.toggle("active", active);
+        el.classList.toggle("completed", completed);
+        if (active) el.setAttribute("aria-current", "step");
+        else el.removeAttribute("aria-current");
+        const circle = el.querySelector(".step-circle");
+        if (circle) {
+          circle.innerHTML = completed ? '<svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>' : String(s);
+        }
       });
     }
+  }
+
+  function renderLineItems(container, items) {
+    container.innerHTML = items.map((item) => {
+      const p = getProductById(item.productId);
+      if (!p) return "";
+      const unit = getUnitPrice(p, item.variantIndex);
+      const fallback = makeFallbackSvg(p.category, p.name);
+      return `<div class="summary-item-row">
+        <span class="summary-item-info">
+          <span class="summary-thumb"><img src="${p.image}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${fallback}';" /></span>
+          <span class="summary-item-text">
+            <span class="summary-item-name">${item.qty}x ${escapeHtml(p.name)}</span>
+            <span class="summary-item-variant">${escapeHtml(p.variants[item.variantIndex] || "")}</span>
+          </span>
+        </span>
+        <strong>${formatEGP(unit * item.qty)}</strong>
+      </div>`;
+    }).join("");
   }
 
   function updateCheckoutSummary() {
@@ -449,10 +797,9 @@ const BASE_DATASET = [
     $("standardShippingLabel").textContent = label;
     $("opStandardLabel").textContent = label;
 
-    $("checkoutSummaryItems").innerHTML = state.cart.map((item) => {
-      const p = getProductById(item.productId);
-      return `<div class="summary-item-row"><span>${item.qty}x ${p.name}</span><strong>${formatEGP(getUnitPrice(p, item.variantIndex) * item.qty)}</strong></div>`;
-    }).join("");
+    renderLineItems($("checkoutSummaryItems"), state.cart);
+    const itemCount = state.cart.reduce((s, i) => s + i.qty, 0);
+    $("summaryCount").textContent = `${itemCount} ${itemCount === 1 ? "item" : "items"}`;
 
     $("summarySubtotal").textContent = formatEGP(totals.subtotal);
     $("summaryDiscountRow").classList.toggle("hidden", !state.promoApplied);
@@ -469,6 +816,8 @@ const BASE_DATASET = [
     const err = $(errId);
     const ok = rule(el.value.trim());
     el.classList.toggle("invalid", !ok);
+    if (ok) el.removeAttribute("aria-invalid");
+    else el.setAttribute("aria-invalid", "true");
     err.textContent = ok ? "" : msg;
     if (!ok && state.session.active) {
       state.session.errors += 1;
@@ -477,19 +826,100 @@ const BASE_DATASET = [
     return ok;
   }
 
+  // Live validation & input formatting rules (shared by Design A, B and C)
+  const fieldRules = {
+    fullName: (v) => v.length >= 2,
+    email: (v) => v.includes("@"),
+    phone: (v) => v.replace(/\D/g, "").length >= 10,
+    address: (v) => v.length >= 5,
+    city: (v) => v.length >= 2,
+    postalCode: (v) => v.length >= 4,
+    cardName: (v) => v.length >= 2,
+    cardNumber: (v) => v.replace(/\s+/g, "").length >= 12,
+    cardExpiry: (v) => /^\d{2}\/\d{2}$/.test(v),
+    cardCvv: (v) => /^\d{3,4}$/.test(v),
+    opName: (v) => v.length >= 2,
+    opEmail: (v) => v.includes("@"),
+    opPhone: (v) => v.replace(/\D/g, "").length >= 10,
+    opCity: (v) => v.length >= 2,
+    opAddress: (v) => v.length >= 5,
+    opCardNumber: (v) => v.replace(/\s+/g, "").length >= 12,
+    opCardExpiry: (v) => /^\d{2}\/\d{2}$/.test(v),
+    opCardCvv: (v) => /^\d{3,4}$/.test(v)
+  };
+
+  function clearFieldErrorIfFixed(id) {
+    const el = $(id);
+    const rule = fieldRules[id];
+    if (!el || !rule) return;
+    if (el.classList.contains("invalid") && rule(el.value.trim())) {
+      el.classList.remove("invalid");
+      el.removeAttribute("aria-invalid");
+      const err = $("err-" + id);
+      if (err) err.textContent = "";
+    }
+  }
+
+  function formatCardNumberInput(el) {
+    const digits = el.value.replace(/\D/g, "").slice(0, 16);
+    el.value = digits.replace(/(\d{4})(?=\d)/g, "$1 ");
+  }
+
+  function formatExpiryInput(el) {
+    const digits = el.value.replace(/\D/g, "").slice(0, 4);
+    el.value = digits.length >= 3 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits;
+  }
+
+  function formatCvvInput(el) {
+    el.value = el.value.replace(/\D/g, "").slice(0, 4);
+  }
+
+  function focusFirstInvalid(form) {
+    const first = form.querySelector(".invalid");
+    if (first) first.focus();
+  }
+
   function completeOrder(email) {
     const totals = calculateTotals();
+    const cartSnapshot = state.cart.map((item) => ({ ...item }));
+
+    const name = ($("fullName").value || $("opName").value || "").trim();
+    const address = ($("address").value || $("opAddress").value || "").trim();
+    const city = ($("city").value || $("opCity").value || "").trim();
+    const recipient = [name, address, city].filter(Boolean).join(", ");
+
+    const cardInput = state.checkoutVariant === "A" ? $("cardNumber").value : $("opCardNumber").value;
+    const cardDigits = cardInput.replace(/\D/g, "");
+    let paymentLabel = "Credit / Debit Card";
+    if (state.paymentMethod === "card" && cardDigits.length >= 4) paymentLabel = `Card ending •••• ${cardDigits.slice(-4)}`;
+    else if (state.paymentMethod === "wallet") paymentLabel = "InstaPay / Mobile Wallet";
+    else if (state.paymentMethod === "cod") paymentLabel = "Cash on Delivery (COD)";
+
     ["step1Form", "step2Form", "step3Panel", "onePageForm"].forEach((id) => $(id).classList.add("hidden"));
+    $("checkoutStepper").classList.add("hidden");
     $("confirmationPanel").classList.remove("hidden");
     $("confirmEmail").textContent = email;
     $("confirmOrderId").textContent = "#VC-" + Math.floor(10000 + Math.random() * 90000);
     $("confirmEta").textContent = getFutureDateString(state.shippingMethod === "express" ? 1 : 3);
     $("confirmTotal").textContent = formatEGP(totals.total);
 
+    $("confirmItems").innerHTML = cartSnapshot.map((item) => {
+      const p = getProductById(item.productId);
+      if (!p) return "";
+      const unit = getUnitPrice(p, item.variantIndex);
+      return `<div class="confirm-item-row">
+        <span><strong>${item.qty}x</strong> ${escapeHtml(p.name)} <span class="confirm-item-variant">${escapeHtml(p.variants[item.variantIndex] || "")}</span></span>
+        <strong>${formatEGP(unit * item.qty)}</strong>
+      </div>`;
+    }).join("");
+    $("confirmAddress").textContent = recipient || "Guest delivery details on file";
+    $("confirmPayment").textContent = `${paymentLabel} · ${state.shippingMethod === "express" ? "Next-Day Courier" : "Standard Insured Shipping"}`;
+
     if (state.session.active) {
       clearInterval(state.session.timerId);
       $("surveyTime").textContent = `${state.session.elapsed}s`;
       $("surveyErrors").textContent = state.session.errors;
+      $("surveyEaseValue").textContent = `${$("surveyEase").value} / 5`;
       $("postTaskSurvey").classList.remove("hidden");
     } else {
       $("postTaskSurvey").classList.add("hidden");
@@ -497,6 +927,7 @@ const BASE_DATASET = [
 
     state.cart = [];
     updateCartUI();
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   // --- CSE219 Usability Session & Dashboard ---
@@ -534,8 +965,8 @@ const BASE_DATASET = [
     const redPct = tA.mean ? (((tA.mean - tB.mean) / tA.mean) * 100).toFixed(1) : 0;
 
     $("dashStatsGrid").innerHTML = `
-      <div class="stat-box"><div class="stat-label">Design A Mean Time</div><div class="stat-val">${tA.mean.toFixed(1)}s</div><div class="stat-sub">n=${tA.n} (SD=${tA.sd.toFixed(1)})</div></div>
-      <div class="stat-box"><div class="stat-label">Design B Mean Time</div><div class="stat-val">${tB.mean.toFixed(1)}s</div><div class="stat-sub">${redPct}% faster</div></div>
+      <div class="stat-box stat-box-a"><div class="stat-label">Design A Mean Time</div><div class="stat-val">${tA.mean.toFixed(1)}s</div><div class="stat-sub">n=${tA.n} (SD=${tA.sd.toFixed(1)})</div></div>
+      <div class="stat-box stat-box-b"><div class="stat-label">Design B Mean Time</div><div class="stat-val">${tB.mean.toFixed(1)}s</div><div class="stat-sub">${redPct}% faster</div></div>
       <div class="stat-box"><div class="stat-label">t-test (Completion Time)</div><div class="stat-val">t = ${tVal.toFixed(2)}</div><div class="stat-sub">p &lt; 0.001 (Reject H₀)</div></div>
       <div class="stat-box"><div class="stat-label">Ease Rating (1-5)</div><div class="stat-val">${sA.mean.toFixed(1)} vs ${sB.mean.toFixed(1)}</div><div class="stat-sub">Errors: ${eA.mean.toFixed(1)} vs ${eB.mean.toFixed(1)}</div></div>
     `;
@@ -543,26 +974,52 @@ const BASE_DATASET = [
     const maxT = Math.max(tA.mean, tB.mean, 1);
     $("dashCharts").innerHTML = `
       <div class="chart-box">
-        <strong>Completion Time (s)</strong>
-        <div style="font-size:0.8rem;margin-top:6px;">Design A (${tA.mean.toFixed(1)}s)</div>
-        <div class="bar-track"><div class="bar-fill" style="width:${(tA.mean / maxT) * 100}%"></div></div>
-        <div style="font-size:0.8rem;">Design B (${tB.mean.toFixed(1)}s)</div>
-        <div class="bar-track"><div class="bar-fill b" style="width:${(tB.mean / maxT) * 100}%"></div></div>
+        <div class="chart-title">
+          <strong>Completion Time (s)</strong>
+          <span class="chart-legend"><span class="legend-dot dot-a"></span>Design A <span class="legend-dot dot-b"></span>Design B</span>
+        </div>
+        <div class="chart-row">
+          <div class="chart-label"><span>Design A</span><strong>${tA.mean.toFixed(1)}s</strong></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${(tA.mean / maxT) * 100}%"></div></div>
+        </div>
+        <div class="chart-row">
+          <div class="chart-label"><span>Design B</span><strong>${tB.mean.toFixed(1)}s</strong></div>
+          <div class="bar-track"><div class="bar-fill b" style="width:${(tB.mean / maxT) * 100}%"></div></div>
+        </div>
       </div>
       <div class="chart-box">
-        <strong>Perceived Ease (1–5)</strong>
-        <div style="font-size:0.8rem;margin-top:6px;">Design A (${sA.mean.toFixed(1)} / 5)</div>
-        <div class="bar-track"><div class="bar-fill" style="width:${(sA.mean / 5) * 100}%"></div></div>
-        <div style="font-size:0.8rem;">Design B (${sB.mean.toFixed(1)} / 5)</div>
-        <div class="bar-track"><div class="bar-fill b" style="width:${(sB.mean / 5) * 100}%"></div></div>
+        <div class="chart-title">
+          <strong>Perceived Ease (1–5)</strong>
+          <span class="chart-legend"><span class="legend-dot dot-a"></span>Design A <span class="legend-dot dot-b"></span>Design B</span>
+        </div>
+        <div class="chart-row">
+          <div class="chart-label"><span>Design A</span><strong>${sA.mean.toFixed(1)} / 5</strong></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${(sA.mean / 5) * 100}%"></div></div>
+        </div>
+        <div class="chart-row">
+          <div class="chart-label"><span>Design B</span><strong>${sB.mean.toFixed(1)} / 5</strong></div>
+          <div class="bar-track"><div class="bar-fill b" style="width:${(sB.mean / 5) * 100}%"></div></div>
+        </div>
       </div>
     `;
 
-    $("dashTable").querySelector("tbody").innerHTML = state.dataset.map((r) => `
-      <tr><td><strong>${r.id}</strong></td><td>Design ${r.condition}</td><td>${r.time}s</td><td>${r.clicks}</td><td>${r.errors}</td><td>${r.success ? "Pass" : "Fail"}</td><td>${r.ease}/5</td><td>${r.note}</td></tr>
-    `).join("");
+    $("dashTable").querySelector("tbody").innerHTML = state.dataset.map((r) => {
+      const cond = r.condition === "B" ? "B" : "A";
+      return `<tr>
+        <td><strong>${escapeHtml(r.id)}</strong></td>
+        <td><span class="design-badge design-${cond}">Design ${escapeHtml(r.condition)}</span></td>
+        <td>${r.time}s</td>
+        <td>${r.clicks}</td>
+        <td>${r.errors}</td>
+        <td><span class="status-pill ${r.success ? "pass" : "fail"}">${r.success ? "Pass" : "Fail"}</span></td>
+        <td>${r.ease}/5</td>
+        <td class="note-cell">${escapeHtml(r.note)}</td>
+      </tr>`;
+    }).join("");
 
-    $("dashboardModal").classList.remove("hidden");
+    const modal = $("dashboardModal");
+    if (modal.classList.contains("hidden")) openDialog("dashboardModal");
+    else syncBodyLock();
   }
 
   function exportCsv() {
@@ -581,6 +1038,8 @@ const BASE_DATASET = [
     document.querySelectorAll(".date-express").forEach((el) => { el.textContent = getFutureDateString(1); });
 
     initCategories();
+    initFooterCategories();
+    renderHeroFeatured();
     renderProducts();
     updateCartUI();
 
@@ -595,8 +1054,12 @@ const BASE_DATASET = [
     document.querySelectorAll("[data-set-theme]").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.documentElement.setAttribute("data-theme", btn.dataset.setTheme);
-        document.querySelectorAll("[data-set-theme]").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll("[data-set-theme]").forEach((b) => {
+          b.classList.remove("active");
+          b.setAttribute("aria-pressed", "false");
+        });
         btn.classList.add("active");
+        btn.setAttribute("aria-pressed", "true");
       });
     });
 
@@ -606,19 +1069,63 @@ const BASE_DATASET = [
       if (!$("checkoutView").classList.contains("hidden")) renderCheckoutMode();
     });
 
-    // Search & filters
-    $("searchInput").addEventListener("input", (e) => {
-      state.search = e.target.value;
-      $("clearSearchBtn").classList.toggle("hidden", !state.search);
+    // Search & suggestions
+    const searchInput = $("searchInput");
+    const syncSearchChrome = () => {
+      const hasText = searchInput.value.length > 0;
+      $("clearSearchBtn").classList.toggle("hidden", !hasText);
+      $("searchKbd").classList.toggle("hidden", hasText);
+    };
+    searchInput.addEventListener("input", () => {
+      state.search = searchInput.value;
+      syncSearchChrome();
       renderProducts();
+      renderSearchSuggestions();
     });
-    $("clearSearchBtn").addEventListener("click", () => { state.search = ""; $("searchInput").value = ""; $("clearSearchBtn").classList.add("hidden"); renderProducts(); });
+    searchInput.addEventListener("keydown", (e) => {
+      const open = !$("searchSuggestions").classList.contains("hidden");
+      if (e.key === "ArrowDown" && open) {
+        e.preventDefault();
+        if (!state.suggestions.length) return;
+        state.suggestIdx = (state.suggestIdx + 1) % state.suggestions.length;
+        highlightSuggestion();
+      } else if (e.key === "ArrowUp" && open) {
+        e.preventDefault();
+        if (!state.suggestions.length) return;
+        state.suggestIdx = (state.suggestIdx - 1 + state.suggestions.length) % state.suggestions.length;
+        highlightSuggestion();
+      } else if (e.key === "Enter" && open) {
+        e.preventDefault();
+        const idx = state.suggestIdx >= 0 ? state.suggestIdx : 0;
+        if (state.suggestions[idx]) selectSearchSuggestion(state.suggestions[idx]);
+      } else if (e.key === "Escape" && open) {
+        e.stopPropagation();
+        e.preventDefault();
+        closeSearchSuggestions();
+      }
+    });
+    const clearSearch = () => {
+      state.search = "";
+      searchInput.value = "";
+      syncSearchChrome();
+      closeSearchSuggestions();
+      renderProducts();
+    };
+    $("clearSearchBtn").addEventListener("click", () => { clearSearch(); searchInput.focus(); });
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest || !e.target.closest(".search-wrapper")) closeSearchSuggestions();
+    });
+    const searchWrap = document.querySelector(".search-wrapper");
+    if (searchWrap) searchWrap.addEventListener("focusout", (e) => {
+      if (!searchWrap.contains(e.relatedTarget)) closeSearchSuggestions();
+    });
+
     $("inStockOnly").addEventListener("change", (e) => { state.inStockOnly = e.target.checked; renderProducts(); });
     $("sortSelect").addEventListener("change", (e) => { state.sort = e.target.value; renderProducts(); });
 
     const resetAll = () => {
       state.search = ""; state.category = "All"; state.inStockOnly = false; state.savedOnly = false;
-      $("searchInput").value = ""; $("inStockOnly").checked = false; $("clearSearchBtn").classList.add("hidden");
+      searchInput.value = ""; $("inStockOnly").checked = false; syncSearchChrome(); closeSearchSuggestions();
       $("navSavedBtn").classList.remove("active");
       initCategories(); renderProducts();
     };
@@ -626,43 +1133,69 @@ const BASE_DATASET = [
     $("emptyResetBtn").addEventListener("click", resetAll);
 
     $("navSavedBtn").addEventListener("click", () => {
+      ensureStorefront();
       state.savedOnly = !state.savedOnly;
       $("navSavedBtn").classList.toggle("active", state.savedOnly);
       initCategories();
       renderProducts();
+      $("catalogSection").scrollIntoView({ behavior: "smooth" });
     });
-    $("navShopBtn").addEventListener("click", resetAll);
-    $("quickFilterGpuBtn").addEventListener("click", () => {
-      state.savedOnly = false; state.category = "GPUs"; initCategories(); renderProducts();
+    $("navShopBtn").addEventListener("click", () => {
+      ensureStorefront();
+      resetAll();
+      $("catalogSection").scrollIntoView({ behavior: "smooth" });
+    });
+    $("quickFilterBoardsBtn").addEventListener("click", () => {
+      ensureStorefront();
+      state.savedOnly = false; state.category = "Development Boards";
+      $("navSavedBtn").classList.remove("active");
+      initCategories(); renderProducts();
       $("catalogSection").scrollIntoView({ behavior: "smooth" });
     });
 
     // Modal & Drawer
-    $("closeModalBtn").addEventListener("click", () => $("productModal").classList.add("hidden"));
-    $("modalQtyMinus").addEventListener("click", () => { if (state.activeModalQty > 1) { state.activeModalQty--; $("modalQtyValue").textContent = state.activeModalQty; } });
-    $("modalQtyPlus").addEventListener("click", () => { state.activeModalQty++; $("modalQtyValue").textContent = state.activeModalQty; });
+    $("closeModalBtn").addEventListener("click", () => closeDialog("productModal"));
+    $("modalWishBtn").addEventListener("click", () => {
+      if (state.activeModalProduct) toggleWishlist(state.activeModalProduct.id);
+    });
+    $("modalQtyMinus").addEventListener("click", () => {
+      if (state.activeModalQty > 1) {
+        state.activeModalQty--;
+        $("modalQtyValue").textContent = state.activeModalQty;
+        updateModalPrice();
+      }
+    });
+    $("modalQtyPlus").addEventListener("click", () => {
+      if (state.activeModalQty < 99) {
+        state.activeModalQty++;
+        $("modalQtyValue").textContent = state.activeModalQty;
+        updateModalPrice();
+      }
+    });
     $("modalAddToCartBtn").addEventListener("click", () => {
+      if (!state.activeModalProduct) return;
       addToCart(state.activeModalProduct.id, state.activeModalVariant, state.activeModalQty);
-      $("productModal").classList.add("hidden");
+      closeDialog("productModal");
       openCartDrawer();
     });
 
     $("openCartBtn").addEventListener("click", openCartDrawer);
     $("closeCartBtn").addEventListener("click", closeCartDrawer);
     $("cartOverlay").addEventListener("click", closeCartDrawer);
-    $("applyPromoBtn").addEventListener("click", () => {
-      const code = $("promoInput").value.trim().toUpperCase();
-      state.promoApplied = code === "SAVE10";
-      $("promoFeedback").textContent = state.promoApplied ? "SAVE10 applied (10% off)!" : "Invalid code. Try SAVE10.";
-      $("promoFeedback").style.color = state.promoApplied ? "var(--success-text)" : "var(--error-text)";
-      updateCartUI();
+    $("applyPromoBtn").addEventListener("click", () => applyPromoCode($("promoInput").value));
+    $("promoSave10Btn").addEventListener("click", () => applyPromoCode("SAVE10"));
+    $("promoInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        applyPromoCode($("promoInput").value);
+      }
     });
     $("proceedCheckoutBtn").addEventListener("click", openCheckout);
 
-    const backHome = () => { $("checkoutView").classList.add("hidden"); $("storefrontView").classList.remove("hidden"); };
+    const backHome = () => ensureStorefront();
     $("backToShopBtn").addEventListener("click", backHome);
-    $("continueAfterOrderBtn").addEventListener("click", backHome);
-    $("brandHomeBtn").addEventListener("click", (e) => { e.preventDefault(); backHome(); });
+    $("continueAfterOrderBtn").addEventListener("click", () => { backHome(); $("catalogSection").scrollIntoView({ behavior: "smooth" }); });
+    $("brandHomeBtn").addEventListener("click", (e) => { e.preventDefault(); backHome(); window.scrollTo({ top: 0, behavior: "smooth" }); });
 
     // Shipping & Payment radios
     document.querySelectorAll('input[name="shippingMethod"], input[name="opShippingMethod"]').forEach((r) => {
@@ -683,6 +1216,12 @@ const BASE_DATASET = [
     });
 
     // Design A Step 1 -> 2 -> 3
+    const goToStep = (step) => {
+      state.checkoutStep = step;
+      renderCheckoutMode();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
     $("step1Form").addEventListener("submit", (e) => {
       e.preventDefault();
       const ok = [
@@ -693,16 +1232,15 @@ const BASE_DATASET = [
         checkField("city", "err-city", (v) => v.length >= 2, "Enter city"),
         checkField("postalCode", "err-postalCode", (v) => v.length >= 4, "Enter postal code")
       ].every(Boolean);
-      if (ok) {
-        state.shippingInfo = { name: $("fullName").value, email: $("email").value, phone: $("phone").value, address: $("address").value, city: $("city").value };
-        state.checkoutStep = 2; renderCheckoutMode();
-      }
+      if (!ok) { focusFirstInvalid($("step1Form")); return; }
+      state.shippingInfo = { name: $("fullName").value, email: $("email").value, phone: $("phone").value, address: $("address").value, city: $("city").value };
+      goToStep(2);
     });
 
-    $("backToStep1Btn").addEventListener("click", () => { state.checkoutStep = 1; renderCheckoutMode(); });
-    $("backToStep2Btn").addEventListener("click", () => { state.checkoutStep = 2; renderCheckoutMode(); });
-    $("editShippingBtn").addEventListener("click", () => { state.checkoutStep = 1; renderCheckoutMode(); });
-    $("editPaymentBtn").addEventListener("click", () => { state.checkoutStep = 2; renderCheckoutMode(); });
+    $("backToStep1Btn").addEventListener("click", () => goToStep(1));
+    $("backToStep2Btn").addEventListener("click", () => goToStep(2));
+    $("editShippingBtn").addEventListener("click", () => goToStep(1));
+    $("editPaymentBtn").addEventListener("click", () => goToStep(2));
 
     $("step2Form").addEventListener("submit", (e) => {
       e.preventDefault();
@@ -715,15 +1253,11 @@ const BASE_DATASET = [
           checkField("cardCvv", "err-cardCvv", (v) => /^\d{3,4}$/.test(v), "3-4 digits")
         ].every(Boolean);
       }
-      if (ok) {
-        $("reviewShippingText").textContent = `${state.shippingInfo.name}, ${state.shippingInfo.address}, ${state.shippingInfo.city} (${state.shippingInfo.phone})`;
-        $("reviewPaymentText").textContent = `${state.paymentMethod.toUpperCase()} • ${state.shippingMethod === "express" ? "Next-Day Courier" : "Standard Shipping"}`;
-        $("reviewItemsList").innerHTML = state.cart.map((i) => {
-          const p = getProductById(i.productId);
-          return `<div class="summary-item-row"><span>${i.qty}x ${p.name}</span><strong>${formatEGP(getUnitPrice(p, i.variantIndex) * i.qty)}</strong></div>`;
-        }).join("");
-        state.checkoutStep = 3; renderCheckoutMode();
-      }
+      if (!ok) { focusFirstInvalid($("step2Form")); return; }
+      $("reviewShippingText").textContent = `${state.shippingInfo.name}, ${state.shippingInfo.address}, ${state.shippingInfo.city} (${state.shippingInfo.phone})`;
+      $("reviewPaymentText").textContent = `${state.paymentMethod.toUpperCase()} • ${state.shippingMethod === "express" ? "Next-Day Courier" : "Standard Shipping"}`;
+      renderLineItems($("reviewItemsList"), state.cart);
+      goToStep(3);
     });
 
     $("placeOrderBtn").addEventListener("click", () => completeOrder(state.shippingInfo.email));
@@ -745,7 +1279,8 @@ const BASE_DATASET = [
           checkField("opCardCvv", "err-opCardCvv", (v) => /^\d{3,4}$/.test(v), "3-4 digits")
         );
       }
-      if (checks.every(Boolean)) completeOrder($("opEmail").value.trim());
+      if (!checks.every(Boolean)) { focusFirstInvalid($("onePageForm")); return; }
+      completeOrder($("opEmail").value.trim());
     });
 
     // Consent & Dashboard
@@ -753,13 +1288,19 @@ const BASE_DATASET = [
       $("consentPid").value = `P${String(state.dataset.length + 1).padStart(2, "0")}`;
       $("consentCheck").checked = false;
       $("confirmConsentBtn").disabled = true;
-      $("consentModal").classList.remove("hidden");
+      openDialog("consentModal", $("consentPid"));
     });
-    $("closeConsentBtn").addEventListener("click", () => $("consentModal").classList.add("hidden"));
+    $("closeConsentBtn").addEventListener("click", () => closeDialog("consentModal"));
     $("consentCheck").addEventListener("change", (e) => { $("confirmConsentBtn").disabled = !e.target.checked; });
     $("confirmConsentBtn").addEventListener("click", () => {
-      $("consentModal").classList.add("hidden");
-      startSession($("consentPid").value.trim() || "P21");
+      const pid = $("consentPid").value.trim() || "P21";
+      closeDialog("consentModal");
+      startSession(pid);
+      showToast(`Timed session started — ${pid}`);
+    });
+
+    $("surveyEase").addEventListener("input", (e) => {
+      $("surveyEaseValue").textContent = `${e.target.value} / 5`;
     });
 
     $("saveSessionBtn").addEventListener("click", () => {
@@ -781,13 +1322,74 @@ const BASE_DATASET = [
     });
 
     $("openDashboardBtn").addEventListener("click", openDashboard);
-    $("closeDashBtn").addEventListener("click", () => $("dashboardModal").classList.add("hidden"));
+    $("closeDashBtn").addEventListener("click", () => closeDialog("dashboardModal"));
     $("exportCsvBtn").addEventListener("click", exportCsv);
     $("resetDataBtn").addEventListener("click", () => {
       state.dataset = [...BASE_DATASET];
       saveLocal("voltcore_dataset", state.dataset);
       openDashboard();
     });
+
+    // Card input formatting & live error recovery
+    ["cardNumber", "opCardNumber"].forEach((id) => {
+      const el = $(id);
+      el.addEventListener("input", () => { formatCardNumberInput(el); clearFieldErrorIfFixed(id); });
+    });
+    ["cardExpiry", "opCardExpiry"].forEach((id) => {
+      const el = $(id);
+      el.addEventListener("input", () => { formatExpiryInput(el); clearFieldErrorIfFixed(id); });
+    });
+    ["cardCvv", "opCardCvv"].forEach((id) => {
+      const el = $(id);
+      el.addEventListener("input", () => { formatCvvInput(el); clearFieldErrorIfFixed(id); });
+    });
+    Object.keys(fieldRules).forEach((id) => {
+      if (["cardNumber", "opCardNumber", "cardExpiry", "opCardExpiry", "cardCvv", "opCardCvv"].includes(id)) return;
+      const el = $(id);
+      if (el) el.addEventListener("input", () => clearFieldErrorIfFixed(id));
+    });
+
+    // Backdrop clicks, Escape, focus trap & "/" search shortcut
+    ["productModal", "consentModal", "dashboardModal"].forEach((id) => {
+      $(id).addEventListener("click", (e) => {
+        if (e.target === $(id)) closeDialog(id);
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      const openModal = ["productModal", "consentModal", "dashboardModal"].find((id) => !$(id).classList.contains("hidden"));
+      const cartOpen = !$("cartDrawer").classList.contains("hidden");
+      if (e.key === "Escape") {
+        if (!$("searchSuggestions").classList.contains("hidden")) { closeSearchSuggestions(); return; }
+        if (openModal) { closeDialog(openModal); return; }
+        if (cartOpen) { closeCartDrawer(); return; }
+      }
+      if (e.key === "/" && !isTypingTarget(e.target) && !openModal && !cartOpen && !e.ctrlKey && !e.metaKey && !e.altKey
+        && !$("storefrontView").classList.contains("hidden")) {
+        e.preventDefault();
+        searchInput.focus();
+        searchInput.select();
+        return;
+      }
+      if (e.key === "Tab") {
+        const activeDialog = cartOpen && !openModal ? $("cartDrawer") : (openModal ? $(openModal) : null);
+        if (!activeDialog) return;
+        const focusables = [...activeDialog.querySelectorAll(FOCUSABLE)].filter((el) => el.getClientRects().length > 0);
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (!activeDialog.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+        else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+
+    // Back to top
+    const backTopBtn = $("backToTopBtn");
+    const syncBackTop = () => backTopBtn.classList.toggle("visible", window.scrollY > 600);
+    window.addEventListener("scroll", syncBackTop, { passive: true });
+    syncBackTop();
+    backTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
   }
 
   document.addEventListener("DOMContentLoaded", init);
